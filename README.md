@@ -9,12 +9,19 @@ An indexed repository for power systems, tools, adapters, sensors and other depl
 | Family | Coverage | Entry point |
 | --- | --- | --- |
 | M18 — Milwaukee 18 V batteries | HIGH OUTPUT XC6.0 and HIGH OUTPUT HD12.0 | [M18 index](M18/README.md) |
+| HONDA — portable generators | EU2200i (two reported units) | [Honda index](HONDA/README.md) |
+| BLUETTI — portable power and solar | EB70S, APEX 200, SORA 500 | [BLUETTI index](BLUETTI/README.md) |
 | Future field equipment | Add one family directory per platform, and one model directory per exact variant | [Reusable gear README template](_templates/FIELD_GEAR_README.md) |
 
 ### First model sheets
 
 - [M18 / XC6.0 — field service sheet](M18/XC6.0/README.md) — `48-11-1865`, includes a dated unresolved charger-fault case.
 - [M18 / HD12.0 — field service sheet](M18/HD12.0/README.md) — `48-11-1812`, baseline reference, no documented unit fault.
+
+- [Honda EU2200i](HONDA/EU2200i/README.md) — includes the 2026-12-11 closed fuel vent incident.
+- [BLUETTI EB70S](BLUETTI/EB70S/README.md) — in hand; input-loss behavior pending validation.
+- [BLUETTI APEX 200](BLUETTI/APEX-200/README.md) — back ordered, communications reference included.
+- [BLUETTI SORA 500](BLUETTI/SORA-500/README.md) — solar panel; exact bundle SKU pending.
 
 ## Repository conventions
 
@@ -23,12 +30,23 @@ GEAR/
 ├── README.md
 ├── _templates/
 │   └── FIELD_GEAR_README.md
-└── M18/
+├── M18/
+│   ├── README.md
+│   ├── XC6.0/
+│   │   └── README.md
+│   └── HD12.0/
+│       └── README.md
+├── HONDA/
+│   ├── README.md
+│   └── EU2200i/
+│       ├── README.md
+│       └── logs/
+│           └── 2026-12-11-fuel-starvation.md
+└── BLUETTI/
     ├── README.md
-    ├── XC6.0/
-    │   └── README.md
-    └── HD12.0/
-        └── README.md
+    ├── EB70S/README.md
+    ├── APEX-200/README.md
+    └── SORA-500/README.md
 ```
 
 Each model's README keeps the same numbered structure:
