@@ -1,0 +1,172 @@
+{
+  "schema_version": "0.1.0",
+  "identity": {
+    "model_id": "milwaukee.m18.high_output.xc6_0",
+    "manufacturer": "Milwaukee Tool",
+    "family": "M18 REDLITHIUM HIGH OUTPUT",
+    "model": "XC6.0",
+    "catalog_number": "48-11-1865",
+    "aliases": []
+  },
+  "scope": {
+    "hardware_revisions": [],
+    "firmware_versions": [],
+    "region": "US",
+    "notes": "HIGH OUTPUT only; not FORGE or older XC variants. Exact PCB revision unverified."
+  },
+  "classification": {
+    "category": "battery",
+    "tags": [
+      "battery"
+    ],
+    "roles": [
+      "energy_storage"
+    ],
+    "scale": "macro"
+  },
+  "review": {
+    "last_reviewed": "2026-12-11",
+    "status": "draft",
+    "open_questions": [
+      "Verify board revision and approved diagnostics.",
+      "Audit public M18 diagnostic research without bypassing protections."
+    ]
+  },
+  "sources": [
+    {
+      "id": "catalog",
+      "type": "manufacturer",
+      "title": "Milwaukee XC6.0 catalog",
+      "url": "https://www.milwaukeetool.com/products/details/m18-redlithium-high-output-xc6-0-battery-pack/48-11-1865",
+      "locator": "Model listing",
+      "revision": null,
+      "accessed_on": "2026-12-11"
+    },
+    {
+      "id": "onekey",
+      "type": "manufacturer",
+      "title": "Milwaukee ONE-KEY support",
+      "url": "https://onekeysupport.milwaukeetool.com/en/knowledge/troubleshooting-common-problems",
+      "locator": "Battery Bluetooth tracking FAQ",
+      "revision": null,
+      "accessed_on": "2026-12-11"
+    }
+  ],
+  "claims": [
+    {
+      "id": "voltage",
+      "property": "electrical.storage.nominal_voltage",
+      "value": 18,
+      "unit": "V",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "capacity",
+      "property": "electrical.storage.rated_capacity",
+      "value": 6,
+      "unit": "Ah",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "energy",
+      "property": "electrical.storage.nominal_energy",
+      "value": 108,
+      "unit": "Wh",
+      "evidence": "INFERRED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "calculation",
+      "notes": "18 V × rated Ah; not measured usable energy"
+    },
+    {
+      "id": "chemistry",
+      "property": "electrical.storage.chemistry",
+      "value": "lithium-ion",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "ble",
+      "property": "communication.bluetooth_supported",
+      "value": false,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "onekey"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating",
+      "notes": "Standard M18 packs have no Bluetooth module per Milwaukee."
+    },
+    {
+      "id": "diagnostics",
+      "property": "communication.protocol_revision",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "Wired diagnostic protocol and revision-specific applicability not established."
+    },
+    {
+      "id": "pinout",
+      "property": "electrical.interface.pinout",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "Do not infer assignments from unloaded measurements."
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "pack",
+      "name": "External battery contacts",
+      "kind": "power",
+      "direction": "bidirectional",
+      "transport": "DC",
+      "connector": null,
+      "claim_refs": [
+        "voltage",
+        "capacity",
+        "pinout"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "diagnostic",
+      "name": "Potential wired diagnostic contacts",
+      "kind": "data",
+      "direction": "unknown",
+      "transport": "proprietary",
+      "connector": null,
+      "claim_refs": [
+        "diagnostics",
+        "pinout"
+      ],
+      "protocol_refs": []
+    }
+  ],
+  "constraints": [],
+  "artifacts": []
+}

@@ -1,0 +1,763 @@
+{
+  "schema_version": "0.1.0",
+  "identity": {
+    "model_id": "bluetti.apex_200",
+    "manufacturer": "BLUETTI",
+    "family": "portable power and solar",
+    "model": "APEX 200",
+    "catalog_number": null,
+    "aliases": []
+  },
+  "scope": {
+    "hardware_revisions": [],
+    "firmware_versions": [],
+    "region": "US",
+    "notes": "US manual V1.0 reference; delivered SKU and firmware pending. Ratings apply to referenced configuration, not commissioned unit."
+  },
+  "classification": {
+    "category": "power_station",
+    "tags": [
+      "power_station"
+    ],
+    "roles": [
+      "energy_storage",
+      "power_conversion",
+      "power_distribution",
+      "communication"
+    ],
+    "scale": "macro"
+  },
+  "review": {
+    "last_reviewed": "2026-12-11",
+    "status": "draft",
+    "open_questions": [
+      "Confirm exact SKU and firmware on receipt.",
+      "Verify solar-only mode behavior and simultaneous AC/PV1/PV2 power allocation.",
+      "Audit AP200 BLE register map, authorization and offline transport.",
+      "Confirm voltage/current limits and grounding with qualified installer."
+    ]
+  },
+  "sources": [
+    {
+      "id": "catalog",
+      "type": "manufacturer",
+      "title": "APEX 200 product specifications",
+      "url": "https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "locator": "Specifications",
+      "revision": null,
+      "accessed_on": "2026-12-11"
+    },
+    {
+      "id": "manual",
+      "type": "manufacturer",
+      "title": "APEX 200 manufacturer manual V1.0 (mirror)",
+      "url": "https://manualsfile.com/product/k6765eaffbc4.html",
+      "locator": "Sections 4.2.2, 4.2.5, 5.2, 12",
+      "revision": null,
+      "accessed_on": "2026-12-11"
+    },
+    {
+      "id": "integration",
+      "type": "upstream_code",
+      "title": "Official BLUETTI Home Assistant integration",
+      "url": "https://github.com/bluetti-official/bluetti-home-assistant",
+      "locator": "AP200 compatibility matrix",
+      "revision": null,
+      "accessed_on": "2026-12-11"
+    }
+  ],
+  "claims": [
+    {
+      "id": "energy",
+      "property": "electrical.storage.nominal_energy",
+      "value": 2560,
+      "unit": "Wh",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "voltage",
+      "property": "electrical.storage.nominal_voltage",
+      "value": 51.2,
+      "unit": "V",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "capacity",
+      "property": "electrical.storage.rated_capacity",
+      "value": 50,
+      "unit": "Ah",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "ac_out",
+      "property": "electrical.output.continuous_power",
+      "value": 3200,
+      "unit": "W",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "pv1_voc",
+      "property": "electrical.input.voltage_range",
+      "value": {
+        "min": 12,
+        "max": 60,
+        "min_inclusive": true,
+        "max_inclusive": true
+      },
+      "unit": "V",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating",
+      "notes": "PV open-circuit voltage range"
+    },
+    {
+      "id": "pv1_current",
+      "property": "electrical.input.max_current",
+      "value": 25,
+      "unit": "A",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "pv1_power",
+      "property": "electrical.input.max_power",
+      "value": 1000,
+      "unit": "W",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "pv2_voc",
+      "property": "electrical.input.voltage_range",
+      "value": {
+        "min": 60,
+        "max": 280,
+        "min_inclusive": true,
+        "max_inclusive": true
+      },
+      "unit": "V",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating",
+      "notes": "PV open-circuit voltage range"
+    },
+    {
+      "id": "pv2_current",
+      "property": "electrical.input.max_current",
+      "value": 16,
+      "unit": "A",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "pv2_power",
+      "property": "electrical.input.max_power",
+      "value": 2000,
+      "unit": "W",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "ac_cable_power",
+      "property": "electrical.input.max_power",
+      "value": 1800,
+      "unit": "W",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating",
+      "notes": "Standard AC cable; other configurations differ."
+    },
+    {
+      "id": "combined",
+      "property": "electrical.input.max_power",
+      "value": 3200,
+      "unit": "W",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating",
+      "notes": "Standalone combined AC and DC charging"
+    },
+    {
+      "id": "expanded",
+      "property": "electrical.input.max_power",
+      "value": 4600,
+      "unit": "W",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating",
+      "notes": "With expansion unit; not a field result"
+    },
+    {
+      "id": "transfer",
+      "property": "electrical.conversion.transfer_time",
+      "value": 15,
+      "unit": "ms",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating",
+      "notes": "Published upper bound in UPS mode"
+    },
+    {
+      "id": "passthrough",
+      "property": "electrical.conversion.pass_through",
+      "value": true,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "ble",
+      "property": "communication.supported_transport",
+      "value": "BLE",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "integration"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating",
+      "notes": "AP200 listed; firmware applicability pending"
+    },
+    {
+      "id": "wifi",
+      "property": "communication.supported_transport",
+      "value": "Wi-Fi",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "offline",
+      "property": "communication.offline_support",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "Independent offline BLE access not tested."
+    },
+    {
+      "id": "registers",
+      "property": "communication.protocol_revision",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "AP200 UUID/register mappings require upstream code audit and hardware validation."
+    },
+    {
+      "id": "pv2_wake",
+      "property": "service.sunrise_recovery",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "Unattended restart not qualified."
+    },
+    {
+      "id": "triple_test",
+      "property": "electrical.input.simultaneous_saturation",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "No independently verified sustained triple-input saturation on field hardware."
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "pv1",
+      "name": "Low-voltage PV input",
+      "kind": "power",
+      "direction": "input",
+      "transport": "DC",
+      "connector": "XT60",
+      "claim_refs": [
+        "pv1_voc",
+        "pv1_current",
+        "pv1_power"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "pv2",
+      "name": "High-voltage PV input",
+      "kind": "power",
+      "direction": "input",
+      "transport": "DC",
+      "connector": "MC4",
+      "claim_refs": [
+        "pv2_voc",
+        "pv2_current",
+        "pv2_power"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "ac_in",
+      "name": "AC charge input",
+      "kind": "power",
+      "direction": "input",
+      "transport": "AC",
+      "connector": null,
+      "claim_refs": [
+        "ac_cable_power"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "ac_out",
+      "name": "AC output",
+      "kind": "power",
+      "direction": "output",
+      "transport": "AC",
+      "connector": null,
+      "claim_refs": [
+        "ac_out",
+        "transfer"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "ble",
+      "name": "Bluetooth",
+      "kind": "data",
+      "direction": "bidirectional",
+      "transport": "BLE",
+      "connector": null,
+      "claim_refs": [
+        "ble",
+        "offline",
+        "registers"
+      ],
+      "protocol_refs": [
+        "ha_integration"
+      ]
+    },
+    {
+      "id": "wifi",
+      "name": "Wi-Fi",
+      "kind": "data",
+      "direction": "bidirectional",
+      "transport": "Wi-Fi",
+      "connector": null,
+      "claim_refs": [
+        "wifi",
+        "offline"
+      ],
+      "protocol_refs": [
+        "ha_integration"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "pv1_low_off",
+      "kind": "limit",
+      "scope_refs": [
+        "pv1"
+      ],
+      "when": {
+        "all": [
+          {
+            "field": "high_current_mode",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "pv1_loaded_voltage",
+            "op": "gte",
+            "value": 12,
+            "unit": "V"
+          },
+          {
+            "field": "pv1_loaded_voltage",
+            "op": "lte",
+            "value": 30,
+            "unit": "V"
+          }
+        ]
+      },
+      "assertion": {
+        "metric": "input_current",
+        "op": "lte",
+        "value": 8.2,
+        "unit": "A"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    {
+      "id": "pv1_high_off",
+      "kind": "limit",
+      "scope_refs": [
+        "pv1"
+      ],
+      "when": {
+        "all": [
+          {
+            "field": "high_current_mode",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "pv1_loaded_voltage",
+            "op": "gt",
+            "value": 30,
+            "unit": "V"
+          },
+          {
+            "field": "pv1_loaded_voltage",
+            "op": "lte",
+            "value": 60,
+            "unit": "V"
+          }
+        ]
+      },
+      "assertion": {
+        "metric": "input_current",
+        "op": "lte",
+        "value": 25,
+        "unit": "A"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    {
+      "id": "pv1_low_on",
+      "kind": "limit",
+      "scope_refs": [
+        "pv1"
+      ],
+      "when": {
+        "all": [
+          {
+            "field": "high_current_mode",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "pv1_loaded_voltage",
+            "op": "gte",
+            "value": 12,
+            "unit": "V"
+          },
+          {
+            "field": "pv1_loaded_voltage",
+            "op": "lte",
+            "value": 16,
+            "unit": "V"
+          }
+        ]
+      },
+      "assertion": {
+        "metric": "input_current",
+        "op": "lte",
+        "value": 8.2,
+        "unit": "A"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    {
+      "id": "pv1_high_on",
+      "kind": "limit",
+      "scope_refs": [
+        "pv1"
+      ],
+      "when": {
+        "all": [
+          {
+            "field": "high_current_mode",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "pv1_loaded_voltage",
+            "op": "gt",
+            "value": 16,
+            "unit": "V"
+          },
+          {
+            "field": "pv1_loaded_voltage",
+            "op": "lte",
+            "value": 60,
+            "unit": "V"
+          }
+        ]
+      },
+      "assertion": {
+        "metric": "input_current",
+        "op": "lte",
+        "value": 25,
+        "unit": "A"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    {
+      "id": "combined_standalone",
+      "kind": "shared_budget",
+      "scope_refs": [
+        "pv1",
+        "pv2",
+        "ac_in"
+      ],
+      "when": {
+        "field": "expansion_connected",
+        "op": "eq",
+        "value": false
+      },
+      "assertion": {
+        "metric": "input_power",
+        "op": "lte",
+        "value": 3200,
+        "unit": "W",
+        "aggregate": "sum"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "notes": "Published combined charging ceiling; not necessarily additive to output loads."
+    },
+    {
+      "id": "combined_expanded",
+      "kind": "shared_budget",
+      "scope_refs": [
+        "pv1",
+        "pv2",
+        "ac_in"
+      ],
+      "when": {
+        "field": "expansion_connected",
+        "op": "eq",
+        "value": true
+      },
+      "assertion": {
+        "metric": "input_power",
+        "op": "lte",
+        "value": 4600,
+        "unit": "W",
+        "aggregate": "sum"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "notes": "Published combined charging ceiling; not necessarily additive to output loads."
+    },
+    {
+      "id": "mode_silent",
+      "kind": "shared_budget",
+      "scope_refs": [
+        "pv1",
+        "pv2",
+        "ac_in"
+      ],
+      "when": {
+        "all": [
+          {
+            "field": "charging_mode",
+            "op": "eq",
+            "value": "silent"
+          },
+          {
+            "field": "expansion_connected",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "assertion": {
+        "metric": "input_power",
+        "op": "lte",
+        "value": 600,
+        "unit": "W",
+        "aggregate": "sum"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "notes": "Section 5.2 AC charging mode table; applicability to solar-only operation unverified."
+    },
+    {
+      "id": "mode_standard",
+      "kind": "shared_budget",
+      "scope_refs": [
+        "pv1",
+        "pv2",
+        "ac_in"
+      ],
+      "when": {
+        "all": [
+          {
+            "field": "charging_mode",
+            "op": "eq",
+            "value": "standard"
+          },
+          {
+            "field": "expansion_connected",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "assertion": {
+        "metric": "input_power",
+        "op": "lte",
+        "value": 2000,
+        "unit": "W",
+        "aggregate": "sum"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "notes": "Section 5.2 AC charging mode table; applicability to solar-only operation unverified."
+    },
+    {
+      "id": "mode_turbo",
+      "kind": "shared_budget",
+      "scope_refs": [
+        "pv1",
+        "pv2",
+        "ac_in"
+      ],
+      "when": {
+        "all": [
+          {
+            "field": "charging_mode",
+            "op": "eq",
+            "value": "turbo"
+          },
+          {
+            "field": "expansion_connected",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "assertion": {
+        "metric": "input_power",
+        "op": "lte",
+        "value": 3200,
+        "unit": "W",
+        "aggregate": "sum"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "notes": "Section 5.2 AC charging mode table; applicability to solar-only operation unverified."
+    },
+    {
+      "id": "pv2_no_pole_ground",
+      "kind": "safety",
+      "scope_refs": [
+        "pv2"
+      ],
+      "when": null,
+      "assertion": {
+        "metric": "pv_conductor_grounded",
+        "op": "eq",
+        "value": false,
+        "unit": null
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "notes": "Transformerless input: neither PV polarity may be grounded. Ground exposed non-current-carrying metalwork per applicable instructions."
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "ha_integration",
+      "type": "protocol_reference",
+      "url": "https://github.com/bluetti-official/bluetti-home-assistant",
+      "source_refs": [
+        "integration"
+      ],
+      "notes": "Upstream implementation; AP200 mapping audit and version pin pending."
+    }
+  ]
+}

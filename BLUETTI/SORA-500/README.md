@@ -2,6 +2,8 @@
 
 [← BLUETTI](../README.md) · [GEAR](../../README.md)
 
+[Machine-readable specification](SPEC.json) · [SPEC contract](../../SPEC.md)
+
 ## 1. Identification
 BLUETTI SORA 500 portable photovoltaic panel; exact bundle SKU and delivered model pending. One 500 W panel associated with the reported APEX 200 order.
 

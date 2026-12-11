@@ -2,6 +2,8 @@
 
 [← M18 index](../README.md) · [Common template](../../_templates/FIELD_GEAR_README.md)
 
+[Machine-readable specification](SPEC.json) · [SPEC contract](../../SPEC.md)
+
 ## 1. Identification
 
 | Field | Record |

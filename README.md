@@ -4,6 +4,8 @@
 
 An indexed repository for power systems, tools, adapters, sensors and other deployed hardware. Content favors **field diagnostics, safe service disposition and repeatable evidence** over product advertising.
 
+Machine-readable model specifications follow the [SPEC data contract](SPEC.md). Run `python _templates/validate_specs.py` to check the archive. Model sheets link their individual SPEC.json.
+
 ## Equipment directory
 
 | Family | Coverage | Entry point |

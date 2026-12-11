@@ -1,0 +1,209 @@
+{
+  "schema_version": "0.1.0",
+  "identity": {
+    "model_id": "honda.eu2200i",
+    "manufacturer": "Honda",
+    "family": "EU",
+    "model": "EU2200i",
+    "catalog_number": null,
+    "aliases": []
+  },
+  "scope": {
+    "hardware_revisions": [],
+    "firmware_versions": [],
+    "region": "US",
+    "notes": "US model; two reported field units, exact serial ranges and BLE variants pending."
+  },
+  "classification": {
+    "category": "generator",
+    "tags": [
+      "generator"
+    ],
+    "roles": [
+      "energy_generation",
+      "power_conversion"
+    ],
+    "scale": "macro"
+  },
+  "review": {
+    "last_reviewed": "2026-12-11",
+    "status": "draft",
+    "open_questions": [
+      "Identify exact serial ranges privately and confirm BLE on each unit.",
+      "Confirm sustained operation after closed-vent incident; see model README.",
+      "Audit My Generator telemetry and protocol."
+    ]
+  },
+  "sources": [
+    {
+      "id": "catalog",
+      "type": "manufacturer",
+      "title": "Honda EU2200i product and manuals",
+      "url": "https://powerequipment.honda.com/generators/models/eu2200i",
+      "locator": "Specifications and My Generator features",
+      "revision": null,
+      "accessed_on": "2026-12-11"
+    },
+    {
+      "id": "manual",
+      "type": "manufacturer",
+      "title": "Honda EU-series manual library",
+      "url": "https://powerequipment.honda.com/support/owners-manuals/generators/eu",
+      "locator": "Applicable serial-range manual pending",
+      "revision": null,
+      "accessed_on": "2026-12-11"
+    }
+  ],
+  "claims": [
+    {
+      "id": "voltage",
+      "property": "electrical.output.nominal_voltage",
+      "value": 120,
+      "unit": "V",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "frequency",
+      "property": "electrical.output.frequency",
+      "value": 60,
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "rated",
+      "property": "electrical.output.continuous_power",
+      "value": 1800,
+      "unit": "W",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "maximum",
+      "property": "electrical.output.surge_power",
+      "value": 2200,
+      "unit": "W",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "engine",
+      "property": "mechanical.engine_model",
+      "value": "GXR120",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "ble_catalog",
+      "property": "communication.supported_transport",
+      "value": "BLE",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating",
+      "notes": "Current product advertises My Generator; does not establish either owned unit has BLE."
+    },
+    {
+      "id": "field_ble",
+      "property": "communication.field_unit_ble_support",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "Check hardware revision and app compatibility."
+    },
+    {
+      "id": "protocol",
+      "property": "communication.protocol_revision",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "Local BLE API not established."
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "ac_out",
+      "name": "AC outlet group",
+      "kind": "power",
+      "direction": "output",
+      "transport": "AC",
+      "connector": null,
+      "claim_refs": [
+        "voltage",
+        "frequency",
+        "rated",
+        "maximum"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "ble",
+      "name": "My Generator Bluetooth (variant dependent)",
+      "kind": "data",
+      "direction": "bidirectional",
+      "transport": "BLE",
+      "connector": null,
+      "claim_refs": [
+        "ble_catalog",
+        "field_ble",
+        "protocol"
+      ],
+      "protocol_refs": []
+    }
+  ],
+  "constraints": [
+    {
+      "id": "vent_operation",
+      "kind": "safety",
+      "scope_refs": [],
+      "when": {
+        "field": "engine_running",
+        "op": "eq",
+        "value": true
+      },
+      "assertion": {
+        "metric": "fuel_cap_vent_open",
+        "op": "eq",
+        "value": true,
+        "unit": null
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "notes": "Use applicable manual; operate outdoors away from openings."
+    }
+  ],
+  "artifacts": []
+}

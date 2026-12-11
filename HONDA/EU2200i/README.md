@@ -2,6 +2,8 @@
 
 [← HONDA](../README.md) · [GEAR](../../README.md)
 
+[Machine-readable specification](SPEC.json) · [SPEC contract](../../SPEC.md)
+
 ## 1. Identification
 | Field | Record |
 | --- | --- |

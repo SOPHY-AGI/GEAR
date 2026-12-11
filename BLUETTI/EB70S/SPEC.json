@@ -1,0 +1,308 @@
+{
+  "schema_version": "0.1.0",
+  "identity": {
+    "model_id": "bluetti.eb70s",
+    "manufacturer": "BLUETTI",
+    "family": "portable power and solar",
+    "model": "EB70S",
+    "catalog_number": null,
+    "aliases": []
+  },
+  "scope": {
+    "hardware_revisions": [],
+    "firmware_versions": [],
+    "region": "US",
+    "notes": "US model; physical revision pending."
+  },
+  "classification": {
+    "category": "power_station",
+    "tags": [
+      "power_station"
+    ],
+    "roles": [
+      "energy_storage",
+      "power_conversion",
+      "power_distribution"
+    ],
+    "scale": "macro"
+  },
+  "review": {
+    "last_reviewed": "2026-12-11",
+    "status": "draft",
+    "open_questions": [
+      "Verify label and safe transfer behavior with noncritical loads.",
+      "Determine external read-only metering strategy.",
+      "Confirm permissible PV source short-circuit current."
+    ]
+  },
+  "sources": [
+    {
+      "id": "catalog",
+      "type": "manufacturer",
+      "title": "EB70S product and FAQ",
+      "url": "https://www.bluettipower.com/products/eb70s-716wh-800w-portable-power-station-best-solar-generator-for-camping",
+      "locator": "Specifications and FAQ Q6/Q7",
+      "revision": null,
+      "accessed_on": "2026-12-11"
+    },
+    {
+      "id": "manual",
+      "type": "manufacturer",
+      "title": "EB70S user manual",
+      "url": "https://s4.bluettipower.com/bluetti_lgf/support/2025/05/61ee5449-b2e2-4b2d-89c5-e828ca95fe3d.pdf",
+      "locator": "Specifications",
+      "revision": null,
+      "accessed_on": "2026-12-11"
+    }
+  ],
+  "claims": [
+    {
+      "id": "energy",
+      "property": "electrical.storage.nominal_energy",
+      "value": 716,
+      "unit": "Wh",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "chemistry",
+      "property": "electrical.storage.chemistry",
+      "value": "LiFePO4",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "ac_power",
+      "property": "electrical.output.continuous_power",
+      "value": 800,
+      "unit": "W",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "pv_voltage",
+      "property": "electrical.input.voltage_range",
+      "value": {
+        "min": 12,
+        "max": 28,
+        "min_inclusive": true,
+        "max_inclusive": true
+      },
+      "unit": "V",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating",
+      "notes": "Open-circuit voltage"
+    },
+    {
+      "id": "pv_current",
+      "property": "electrical.input.max_current",
+      "value": 8,
+      "unit": "A",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "pv_power",
+      "property": "electrical.input.max_power",
+      "value": 200,
+      "unit": "W",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "charge_temp",
+      "property": "environment.charging_temperature",
+      "value": {
+        "min": 0,
+        "max": 40,
+        "min_inclusive": true,
+        "max_inclusive": true
+      },
+      "unit": "degC",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "discharge_temp",
+      "property": "environment.operating_temperature",
+      "value": {
+        "min": -20,
+        "max": 40,
+        "min_inclusive": true,
+        "max_inclusive": true
+      },
+      "unit": "degC",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "dc_voltage",
+      "property": "electrical.output.nominal_voltage",
+      "value": 12,
+      "unit": "V",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "dc_current",
+      "property": "electrical.output.max_current",
+      "value": 10,
+      "unit": "A",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating",
+      "notes": "Shared DC output rating; not 150 W."
+    },
+    {
+      "id": "app_support",
+      "property": "communication.app_support",
+      "value": false,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating",
+      "notes": "Manufacturer FAQ Q7; absence of supported app does not prove absence of internal radio hardware."
+    },
+    {
+      "id": "ble",
+      "property": "communication.supported_transport",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "No supported BLE API established."
+    },
+    {
+      "id": "transfer",
+      "property": "electrical.conversion.transfer_time",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "Pass-through observation does not establish UPS continuity."
+    },
+    {
+      "id": "pv_isc",
+      "property": "electrical.input.max_source_short_circuit_current",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "Confirm overpaneling limits with manufacturer."
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "charge_in",
+      "name": "Shared charging input",
+      "kind": "power",
+      "direction": "input",
+      "transport": "DC",
+      "connector": "DC7909",
+      "claim_refs": [
+        "pv_voltage",
+        "pv_current",
+        "pv_power"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "ac_out",
+      "name": "AC output",
+      "kind": "power",
+      "direction": "output",
+      "transport": "AC",
+      "connector": null,
+      "claim_refs": [
+        "ac_power",
+        "transfer"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "dc_out",
+      "name": "12 V DC output group",
+      "kind": "power",
+      "direction": "output",
+      "transport": "DC",
+      "connector": null,
+      "claim_refs": [
+        "dc_voltage",
+        "dc_current"
+      ],
+      "protocol_refs": []
+    }
+  ],
+  "constraints": [
+    {
+      "id": "dc_shared",
+      "kind": "shared_budget",
+      "scope_refs": [
+        "dc_out"
+      ],
+      "when": null,
+      "assertion": {
+        "metric": "output_current",
+        "op": "lte",
+        "value": 10,
+        "unit": "A",
+        "aggregate": "sum"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "notes": "Shared barrel and car output budget."
+    }
+  ],
+  "artifacts": []
+}

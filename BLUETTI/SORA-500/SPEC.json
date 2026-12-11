@@ -1,0 +1,159 @@
+{
+  "schema_version": "0.1.0",
+  "identity": {
+    "model_id": "bluetti.sora_500",
+    "manufacturer": "BLUETTI",
+    "family": "portable power and solar",
+    "model": "SORA 500",
+    "catalog_number": null,
+    "aliases": []
+  },
+  "scope": {
+    "hardware_revisions": [],
+    "firmware_versions": [],
+    "region": "US",
+    "notes": "Catalog model only; delivered bundle SKU not established."
+  },
+  "classification": {
+    "category": "solar_panel",
+    "tags": [
+      "solar_panel"
+    ],
+    "roles": [
+      "energy_generation"
+    ],
+    "scale": "macro"
+  },
+  "review": {
+    "last_reviewed": "2026-12-11",
+    "status": "draft",
+    "open_questions": [
+      "Verify incoming panel model; evaluate cold Voc and source current before connecting.",
+      "Nominal Voc exceeds EB70S input range; do not directly connect."
+    ]
+  },
+  "sources": [
+    {
+      "id": "catalog",
+      "type": "manufacturer",
+      "title": "SORA 500 product specifications",
+      "url": "https://www.bluettipower.com/products/500w-portable-solar-panel",
+      "locator": "Specifications",
+      "revision": null,
+      "accessed_on": "2026-12-11"
+    },
+    {
+      "id": "manual",
+      "type": "manufacturer",
+      "title": "SORA 500 manufacturer manual (mirror)",
+      "url": "https://manualsfile.com/product/k67bf61e50a4.html",
+      "locator": "Technical specifications",
+      "revision": null,
+      "accessed_on": "2026-12-11"
+    }
+  ],
+  "claims": [
+    {
+      "id": "power",
+      "property": "electrical.generation.rated_power",
+      "value": 500,
+      "unit": "W",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "catalog"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "voc",
+      "property": "electrical.generation.voc",
+      "value": 49.1,
+      "unit": "V",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "vmp",
+      "property": "electrical.generation.vmp",
+      "value": 40.92,
+      "unit": "V",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "imp",
+      "property": "electrical.generation.imp",
+      "value": 12.22,
+      "unit": "A",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {},
+      "basis": "manufacturer_rating"
+    },
+    {
+      "id": "isc",
+      "property": "electrical.generation.isc",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "Confirm exact manual and received nameplate."
+    },
+    {
+      "id": "voc_temp",
+      "property": "electrical.generation.voc_temp_coefficient",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "Required for cold-weather voltage calculation."
+    },
+    {
+      "id": "communications",
+      "property": "communication.supported_transport",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "No independent communications interface established."
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "pv_out",
+      "name": "Solar output",
+      "kind": "power",
+      "direction": "output",
+      "transport": "DC",
+      "connector": "MC4",
+      "claim_refs": [
+        "power",
+        "voc",
+        "vmp",
+        "imp",
+        "isc",
+        "voc_temp"
+      ],
+      "protocol_refs": []
+    }
+  ],
+  "constraints": [],
+  "artifacts": []
+}
