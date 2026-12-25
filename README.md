@@ -13,6 +13,7 @@ Machine-readable model specifications follow the [SPEC data contract](SPEC.md). 
 | M18 — Milwaukee 18 V batteries | HIGH OUTPUT XC6.0 and HIGH OUTPUT HD12.0 | [M18 index](M18/README.md) |
 | HONDA — portable generators | EU2200i (two reported units) | [Honda index](HONDA/README.md) |
 | BLUETTI — portable power and solar | EB70S, APEX 200, SORA 500 | [BLUETTI index](BLUETTI/README.md) |
+| Q82A — 4G LTE solar trail cameras | Q86A-4G retail variant; Q82A FCC hardware family | [Q82A index](Q82A/README.md) |
 | Future field equipment | Add one family directory per platform, and one model directory per exact variant | [Reusable gear README template](_templates/FIELD_GEAR_README.md) |
 
 ### First model sheets
@@ -24,6 +25,7 @@ Machine-readable model specifications follow the [SPEC data contract](SPEC.md). 
 - [BLUETTI EB70S](BLUETTI/EB70S/README.md) — in hand; input-loss behavior pending validation.
 - [BLUETTI APEX 200](BLUETTI/APEX-200/README.md) — back ordered, communications reference included.
 - [BLUETTI SORA 500](BLUETTI/SORA-500/README.md) — solar panel; exact bundle SKU pending.
+- [Q82A / Q86A-4G](Q82A/Q86A-4G/README.md) — in hand; LTE modem, host processor and candidate service pads documented.
 
 ## Repository conventions
 
@@ -44,11 +46,16 @@ GEAR/
 │       ├── README.md
 │       └── logs/
 │           └── 2026-12-11-fuel-starvation.md
-└── BLUETTI/
+├── BLUETTI/
+│   ├── README.md
+│   ├── EB70S/README.md
+│   ├── APEX-200/README.md
+│   └── SORA-500/README.md
+└── Q82A/
     ├── README.md
-    ├── EB70S/README.md
-    ├── APEX-200/README.md
-    └── SORA-500/README.md
+    └── Q86A-4G/
+        ├── README.md
+        └── SPEC.json
 ```
 
 Each model's README keeps the same numbered structure:
@@ -71,3 +78,4 @@ Each model's README keeps the same numbered structure:
 Add `<family>/README.md` as an index and `<family>/<model>/README.md` from the shared template. Later, store revision-specific documents in `manuals/`, `diagrams/`, `photos/`, and `logs/` within a model folder **only when there is an actual document to add**. Cross-link assets from the relevant README and cite their source/revision.
 
 > This is a field-reference project, not a substitute for official service instructions or a declaration that internal battery repairs have been validated.
+
