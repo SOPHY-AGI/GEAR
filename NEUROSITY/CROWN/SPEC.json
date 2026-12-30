@@ -1,0 +1,940 @@
+{
+  "schema_version": "0.1.0",
+  "identity": {
+    "model_id": "neurosity.crown",
+    "manufacturer": "Neurosity",
+    "family": "NEUROSITY",
+    "model": "Crown",
+    "catalog_number": null,
+    "aliases": []
+  },
+  "scope": {
+    "hardware_revisions": [],
+    "firmware_versions": [],
+    "region": null,
+    "notes": "Consumer Crown model. SDK examples are conditional on OS, client, permissions and transport. No physiological data stored."
+  },
+  "classification": {
+    "category": "sensor",
+    "tags": [
+      "bci",
+      "eeg",
+      "wearable",
+      "ble"
+    ],
+    "roles": [
+      "sensing",
+      "signal_processing",
+      "communication"
+    ],
+    "scale": "micro"
+  },
+  "review": {
+    "last_reviewed": "2026-12-30",
+    "status": "draft",
+    "open_questions": [
+      "Confirm hardware revision, OS/firmware and electrode types and placement.",
+      "Check SDK version, authorized transport, epoch metadata and offline prerequisites without exporting samples.",
+      "Seek a revision-specific ADC part, resolution and sample scaling reference."
+    ]
+  },
+  "sources": [
+    {
+      "id": "spec",
+      "type": "manufacturer",
+      "title": "Crown tech specs",
+      "url": "https://neurosity.co/tech-specs",
+      "locator": "Sensors, Brain Imaging, Computing, Power and Connectivity",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "pipeline",
+      "type": "manufacturer",
+      "title": "Neurosity acquisition pipeline",
+      "url": "https://neurosity.co/guides/how-does-bci-work",
+      "locator": "Crown acquisition example, differential amplification and ADC",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "eeg",
+      "type": "manufacturer",
+      "title": "Brainwaves API",
+      "url": "https://docs.neurosity.co/docs/api/brainwaves/",
+      "locator": "Crown sampling, Raw and Raw Unfiltered",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "transport",
+      "type": "manufacturer",
+      "title": "Wi-Fi and Bluetooth",
+      "url": "https://docs.neurosity.co/docs/api/streaming/",
+      "locator": "Comparison and streaming modes",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "auth",
+      "type": "manufacturer",
+      "title": "SDK authentication",
+      "url": "https://docs.neurosity.co/docs/api/authentication/",
+      "locator": "Claim prerequisite, email sign-in and ID token",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "charge",
+      "type": "manufacturer",
+      "title": "Power and charging",
+      "url": "https://support.neurosity.co/articles/powering-up-and-charging-crown/",
+      "locator": "Charging and LED state",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "update",
+      "type": "manufacturer",
+      "title": "Updating Crown",
+      "url": "https://support.neurosity.co/articles/updating-crown/",
+      "locator": "Neurosity OS releases",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "fit",
+      "type": "manufacturer",
+      "title": "Electrode selection",
+      "url": "https://support.neurosity.co/articles/picking-electrodes-for-your-hairstyle/",
+      "locator": "Contact and fit",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "focus",
+      "type": "manufacturer",
+      "title": "Focus API",
+      "url": "https://docs.neurosity.co/docs/api/focus/",
+      "locator": "Prediction output",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "calm",
+      "type": "manufacturer",
+      "title": "Calm API",
+      "url": "https://docs.neurosity.co/docs/api/calm/",
+      "locator": "Prediction output",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    }
+  ],
+  "claims": [
+    {
+      "id": "channels",
+      "property": "sensing.eeg_channel_count",
+      "value": 8,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "spec",
+        "eeg"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "locations",
+      "property": "sensing.eeg_locations",
+      "value": [
+        "CP3",
+        "C3",
+        "F5",
+        "PO3",
+        "PO4",
+        "F6",
+        "C4",
+        "CP4"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "spec",
+        "eeg"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Read channelNames on each stream to establish actual order."
+    },
+    {
+      "id": "reference",
+      "property": "sensing.reference_and_bias_sites",
+      "value": [
+        "T7",
+        "T8"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "spec"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "contacts",
+      "property": "sensing.electrode_type",
+      "value": "Flexible dry Ag/AgCl",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "spec",
+        "fit"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "frontend",
+      "property": "sensing.acquisition_chain",
+      "value": [
+        "differential amplification",
+        "analog-to-digital conversion"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "pipeline"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "adc_part",
+      "property": "sensing.adc_part",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [
+        "pipeline",
+        "eeg"
+      ],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "adc_resolution",
+      "property": "sensing.adc_resolution",
+      "value": null,
+      "unit": "bit",
+      "evidence": "PENDING",
+      "source_refs": [
+        "pipeline",
+        "eeg"
+      ],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "sample_scaling",
+      "property": "sensing.sample_scaling",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [
+        "pipeline",
+        "eeg"
+      ],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "chip",
+      "property": "compute.chipset",
+      "value": "N3",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "spec"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "cores",
+      "property": "compute.cpu_core_count",
+      "value": 4,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "spec"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "clock",
+      "property": "compute.clock_frequency",
+      "value": 1800000000,
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "spec"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "coprocessor",
+      "property": "compute.coprocessor_clock",
+      "value": 400000000,
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "spec"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "ram",
+      "property": "compute.ram_capacity",
+      "value": 1000000000,
+      "unit": "B",
+      "evidence": "INFERRED",
+      "source_refs": [
+        "spec"
+      ],
+      "applicability": {
+        "context": "catalog_label"
+      },
+      "basis": "calculation",
+      "notes": "1 GB × 1000000000 B/GB using SI label normalization. Binary capacity and usable bytes unconfirmed."
+    },
+    {
+      "id": "flash",
+      "property": "compute.flash_capacity",
+      "value": 8000000000,
+      "unit": "B",
+      "evidence": "INFERRED",
+      "source_refs": [
+        "spec"
+      ],
+      "applicability": {
+        "context": "catalog_label"
+      },
+      "basis": "calculation",
+      "notes": "8 GB × 1000000000 B/GB using SI label normalization. Binary capacity and usable bytes unconfirmed."
+    },
+    {
+      "id": "rate",
+      "property": "sensing.sample_rate",
+      "value": 256,
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "spec",
+        "eeg"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Per EEG channel."
+    },
+    {
+      "id": "epoch",
+      "property": "sensing.samples_per_epoch",
+      "value": 16,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "eeg"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Per channel in Crown raw epochs."
+    },
+    {
+      "id": "shape",
+      "property": "sensing.epoch_format",
+      "value": "Channel-major arrays and info metadata",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "eeg"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "band",
+      "property": "sensing.bandpass_cutoffs",
+      "value": {
+        "lower": 2,
+        "upper": 45
+      },
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "eeg"
+      ],
+      "applicability": {
+        "context": "brainwaves_raw"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "notch",
+      "property": "sensing.notch_options",
+      "value": [
+        50,
+        60
+      ],
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "eeg"
+      ],
+      "applicability": {
+        "context": "brainwaves_raw"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "filter",
+      "property": "sensing.filter_type",
+      "value": "Second-order Butterworth",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "eeg"
+      ],
+      "applicability": {
+        "context": "brainwaves_raw"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "unfiltered",
+      "property": "sensing.sdk_filters_applied",
+      "value": false,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "eeg"
+      ],
+      "applicability": {
+        "context": "brainwaves_raw_unfiltered"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "metrics",
+      "property": "sensing.derived_scores",
+      "value": [
+        "focus",
+        "calm"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "focus",
+        "calm"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Vendor probabilities, not clinical diagnoses or EEG samples."
+    },
+    {
+      "id": "wifi",
+      "property": "communication.supported_transport",
+      "value": "Wi-Fi 802.11ac/a/b/g/n",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "spec"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "ble",
+      "property": "communication.supported_transport",
+      "value": "Bluetooth 4.2 / BLE",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "spec"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "default",
+      "property": "communication.default_streaming_mode",
+      "value": "wifi-only",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "transport"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Through Neurosity cloud."
+    },
+    {
+      "id": "local",
+      "property": "communication.offline_support",
+      "value": true,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "transport"
+      ],
+      "applicability": {
+        "context": "bluetooth_streaming_os_v16_or_later"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Local metric stream after authentication on a supported client. Do not assume offline provisioning or settings writes."
+    },
+    {
+      "id": "login",
+      "property": "communication.authentication",
+      "value": [
+        "email_password",
+        "id_token"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "auth"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Requires device claimed by authorized account."
+    },
+    {
+      "id": "os",
+      "property": "service.update_channel",
+      "value": "Neurosity OS releases",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "update"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "battery",
+      "property": "electrical.storage.chemistry",
+      "value": "Rechargeable lithium-ion",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "spec"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "charging",
+      "property": "electrical.input.charging_port",
+      "value": "USB-C",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "spec",
+        "charge"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "wear",
+      "property": "safety.prohibited_operation",
+      "value": [
+        "wearing_while_charging",
+        "use_while_charging"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "charge"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "nfc",
+      "property": "communication.near_field",
+      "value": true,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "spec"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "hardware_revision",
+      "property": "service.hardware_revision",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "installed_firmware",
+      "property": "service.installed_firmware",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "installed_electrodes",
+      "property": "service.installed_electrodes",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "scalp",
+      "kind": "data",
+      "name": "EEG and reference contacts",
+      "direction": "input",
+      "transport": "biopotential",
+      "connector": "dry electrodes",
+      "claim_refs": [
+        "channels",
+        "locations",
+        "reference",
+        "contacts",
+        "frontend",
+        "rate"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "wireless",
+      "kind": "data",
+      "name": "Cloud transport",
+      "direction": "bidirectional",
+      "transport": "Wi-Fi",
+      "connector": null,
+      "claim_refs": [
+        "wifi",
+        "default",
+        "login"
+      ],
+      "protocol_refs": [
+        "transport_ref",
+        "auth_ref"
+      ]
+    },
+    {
+      "id": "bluetooth",
+      "kind": "data",
+      "name": "Local streaming",
+      "direction": "bidirectional",
+      "transport": "BLE",
+      "connector": null,
+      "claim_refs": [
+        "ble",
+        "local",
+        "login"
+      ],
+      "protocol_refs": [
+        "transport_ref",
+        "auth_ref"
+      ]
+    },
+    {
+      "id": "near_field",
+      "kind": "data",
+      "name": "Near-field interface",
+      "direction": "unknown",
+      "transport": "NFC",
+      "connector": null,
+      "claim_refs": [
+        "nfc"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "sdk",
+      "kind": "data",
+      "name": "Authorized brainwaves subscription",
+      "direction": "output",
+      "transport": "Neurosity SDK",
+      "connector": null,
+      "claim_refs": [
+        "rate",
+        "epoch",
+        "shape",
+        "band",
+        "notch",
+        "filter",
+        "unfiltered",
+        "login"
+      ],
+      "protocol_refs": [
+        "eeg_ref",
+        "auth_ref"
+      ]
+    },
+    {
+      "id": "scores",
+      "kind": "data",
+      "name": "Derived predictions",
+      "direction": "output",
+      "transport": "Neurosity SDK",
+      "connector": null,
+      "claim_refs": [
+        "metrics",
+        "login"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "power",
+      "kind": "power",
+      "name": "Charger",
+      "direction": "input",
+      "transport": "DC",
+      "connector": "USB-C",
+      "claim_refs": [
+        "battery",
+        "charging",
+        "wear"
+      ],
+      "protocol_refs": []
+    }
+  ],
+  "constraints": [
+    {
+      "id": "charging_worn",
+      "kind": "safety",
+      "scope_refs": [
+        "power",
+        "wear"
+      ],
+      "when": {
+        "all": [
+          {
+            "field": "charging",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "assertion": {
+        "metric": "worn",
+        "op": "eq",
+        "value": false
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "charge"
+      ],
+      "notes": "Charge off-head with use stopped."
+    },
+    {
+      "id": "charging_in_use",
+      "kind": "safety",
+      "scope_refs": [
+        "power",
+        "wear"
+      ],
+      "when": {
+        "all": [
+          {
+            "field": "charging",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "assertion": {
+        "metric": "in_use",
+        "op": "eq",
+        "value": false
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "charge"
+      ],
+      "notes": "Charge off-head with use stopped."
+    },
+    {
+      "id": "claim",
+      "kind": "dependency",
+      "scope_refs": [
+        "sdk",
+        "scores",
+        "login"
+      ],
+      "when": null,
+      "assertion": {
+        "metric": "device_claimed_by_authorized_account",
+        "op": "eq",
+        "value": true
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "auth"
+      ],
+      "notes": "Authenticate before subscribing."
+    },
+    {
+      "id": "cloud",
+      "kind": "dependency",
+      "scope_refs": [
+        "wireless",
+        "default"
+      ],
+      "when": {
+        "all": [
+          {
+            "field": "streaming_mode",
+            "op": "eq",
+            "value": "wifi-only"
+          }
+        ]
+      },
+      "assertion": {
+        "metric": "internet_available",
+        "op": "eq",
+        "value": true
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "transport"
+      ],
+      "notes": "Default Wi-Fi metrics use vendor servers."
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "eeg_ref",
+      "kind": "protocol",
+      "title": "Brainwaves API",
+      "url": "https://docs.neurosity.co/docs/api/brainwaves/",
+      "revision": null,
+      "source_refs": [
+        "eeg"
+      ]
+    },
+    {
+      "id": "transport_ref",
+      "kind": "protocol",
+      "title": "Wi-Fi and Bluetooth",
+      "url": "https://docs.neurosity.co/docs/api/streaming/",
+      "revision": null,
+      "source_refs": [
+        "transport"
+      ]
+    },
+    {
+      "id": "auth_ref",
+      "kind": "protocol",
+      "title": "SDK authentication",
+      "url": "https://docs.neurosity.co/docs/api/authentication/",
+      "revision": null,
+      "source_refs": [
+        "auth"
+      ]
+    },
+    {
+      "id": "charge_ref",
+      "kind": "manual",
+      "title": "Power and charging",
+      "url": "https://support.neurosity.co/articles/powering-up-and-charging-crown/",
+      "revision": null,
+      "source_refs": [
+        "charge"
+      ]
+    },
+    {
+      "id": "update_ref",
+      "kind": "service",
+      "title": "Updating Crown",
+      "url": "https://support.neurosity.co/articles/updating-crown/",
+      "revision": null,
+      "source_refs": [
+        "update"
+      ]
+    },
+    {
+      "id": "fit_ref",
+      "kind": "manual",
+      "title": "Electrode selection",
+      "url": "https://support.neurosity.co/articles/picking-electrodes-for-your-hairstyle/",
+      "revision": null,
+      "source_refs": [
+        "fit"
+      ]
+    }
+  ]
+}

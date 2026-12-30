@@ -1,0 +1,864 @@
+{
+  "schema_version": "0.1.0",
+  "identity": {
+    "model_id": "seeed.reterminal",
+    "manufacturer": "Seeed Studio",
+    "family": "SEEED",
+    "model": "reTerminal (CM4)",
+    "catalog_number": null,
+    "aliases": []
+  },
+  "scope": {
+    "hardware_revisions": [],
+    "firmware_versions": [],
+    "region": null,
+    "notes": "Original CM4 model. Standard configuration only. Board revisions change the expander and secure element suffix."
+  },
+  "classification": {
+    "category": "computer",
+    "tags": [
+      "cm4",
+      "hmi",
+      "touchscreen",
+      "ears"
+    ],
+    "roles": [
+      "compute",
+      "communication",
+      "sensing",
+      "human_interface"
+    ],
+    "scale": "micro"
+  },
+  "review": {
+    "last_reviewed": "2026-12-30",
+    "status": "draft",
+    "open_questions": [
+      "Verify installed CM4, RAM, eMMC, SKU and carrier revision.",
+      "Record OS, kernel, overlays, driver versions and a working touch baseline before any image change.",
+      "Check rear expansion support against the fitted board and adapter."
+    ]
+  },
+  "sources": [
+    {
+      "id": "original",
+      "type": "manufacturer",
+      "title": "Original reTerminal wiki",
+      "url": "https://wiki.seeedstudio.com/reTerminal/",
+      "locator": "Revision table, specifications, pinout, flashing and driver installation",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "pins",
+      "type": "manufacturer",
+      "title": "Hardware and interfaces",
+      "url": "https://wiki.seeedstudio.com/reTerminal-hardware-interfaces-usage/",
+      "locator": "40-pin GPIO and SPI examples, rear expansion caveat",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "map",
+      "type": "manufacturer",
+      "title": "Header orientation diagram",
+      "url": "https://files.seeedstudio.com/wiki/ReTerminal/pinout-v2.jpg",
+      "locator": "Original reTerminal pinout linked from Seeed wiki",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "report",
+      "type": "field_observation",
+      "title": "Operator report summarized in field sheet",
+      "path": "README.md",
+      "locator": "Section 3, reported by 2026-12-30",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    }
+  ],
+  "claims": [
+    {
+      "id": "cm",
+      "property": "compute.module",
+      "value": "Raspberry Pi Compute Module 4",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "cpu",
+      "property": "compute.processor",
+      "value": "Broadcom BCM2711 Cortex-A72",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "cores",
+      "property": "compute.cpu_core_count",
+      "value": 4,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "clock",
+      "property": "compute.clock_frequency",
+      "value": 1500000000,
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "ram",
+      "property": "compute.ram_capacity",
+      "value": 4000000000,
+      "unit": "B",
+      "evidence": "INFERRED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "catalog_label"
+      },
+      "basis": "calculation",
+      "notes": "4 GB × 1000000000 B/GB using SI label normalization. Binary capacity and usable bytes unconfirmed."
+    },
+    {
+      "id": "emmc",
+      "property": "compute.flash_capacity",
+      "value": 32000000000,
+      "unit": "B",
+      "evidence": "INFERRED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "catalog_label"
+      },
+      "basis": "calculation",
+      "notes": "32 GB × 1000000000 B/GB using SI label normalization. Binary capacity and usable bytes unconfirmed."
+    },
+    {
+      "id": "flash_type",
+      "property": "compute.storage_type",
+      "value": "eMMC",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "panel",
+      "property": "display.technology",
+      "value": "IPS capacitive multi-touch",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "diagonal",
+      "property": "display.diagonal",
+      "value": 127,
+      "unit": "mm",
+      "evidence": "INFERRED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "catalog_label"
+      },
+      "basis": "calculation",
+      "notes": "5 in × 25.4 mm/in."
+    },
+    {
+      "id": "pixels",
+      "property": "display.resolution",
+      "value": {
+        "width": 1280,
+        "height": 720
+      },
+      "unit": "px",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Landscape orientation."
+    },
+    {
+      "id": "rtc",
+      "property": "hardware.rtc",
+      "value": "PCF8563T",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "accelerometer",
+      "property": "hardware.accelerometer",
+      "value": "LIS3DHTR",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "light",
+      "property": "hardware.light",
+      "value": "LTR-303ALS-01",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "secure_element",
+      "property": "hardware.secure_element",
+      "value": "ATECC608A",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "vin",
+      "property": "electrical.input.nominal_voltage",
+      "value": 5,
+      "unit": "V",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "imin",
+      "property": "electrical.input.minimum_supply_current",
+      "value": 3,
+      "unit": "A",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Specification minimum. Quick start also illustrates a 4 A adapter."
+    },
+    {
+      "id": "thermal",
+      "property": "environment.operating_temperature",
+      "value": {
+        "min": 0,
+        "max": 70,
+        "min_inclusive": true,
+        "max_inclusive": true
+      },
+      "unit": "degC",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "system_excluding_lcd"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "lcd_thermal",
+      "property": "environment.operating_temperature",
+      "value": {
+        "min": 0,
+        "max": 60,
+        "min_inclusive": true,
+        "max_inclusive": true
+      },
+      "unit": "degC",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "lcd"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "net",
+      "property": "communication.max_link_rate",
+      "value": 1000000000,
+      "unit": "bit/s",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "wireless",
+      "property": "communication.supported_transport",
+      "value": [
+        "dual-band Wi-Fi",
+        "Bluetooth 5.0",
+        "BLE"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "hosts",
+      "property": "communication.usb_2_host_count",
+      "value": 2,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "flash_mode",
+      "property": "service.recovery_mode",
+      "value": "CM4 eMMC boot switch and rpiboot over USB-C",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "header",
+      "property": "communication.header_functions",
+      "value": [
+        "GPIO",
+        "UART",
+        "I2C",
+        "SPI",
+        "PWM",
+        "PCM",
+        "SDIO",
+        "DPI",
+        "GPCLK"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original",
+        "pins"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "header_count",
+      "property": "communication.gpio_count",
+      "value": 26,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "pins"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "map_examples",
+      "property": "communication.physical_pin_to_bcm",
+      "value": {
+        "16": 23,
+        "19": 10,
+        "21": 9
+      },
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "pins",
+        "map"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "pin_limit",
+      "property": "electrical.output.max_current",
+      "value": 0.016,
+      "unit": "A",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "pins"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Seeed GPIO guidance per pin."
+    },
+    {
+      "id": "total_limit",
+      "property": "electrical.output.max_current",
+      "value": 0.05,
+      "unit": "A",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "pins"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "GPIO combined."
+    },
+    {
+      "id": "rear_bus",
+      "property": "communication.expansion_signals",
+      "value": [
+        "PCIe Gen2 x1",
+        "USB 2.0",
+        "GPIO",
+        "PoE"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original",
+        "pins"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Published connector functions only. Hardware guide flags PCIe as reserved."
+    },
+    {
+      "id": "rear_pcie",
+      "property": "communication.pcie_availability",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [
+        "pins",
+        "original"
+      ],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "hdmi",
+      "property": "communication.display_output",
+      "value": "micro-HDMI",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "csi",
+      "property": "communication.csi_lanes",
+      "value": 2,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "marking",
+      "property": "service.reported_marking",
+      "value": "211-210815",
+      "unit": null,
+      "evidence": "OBSERVED",
+      "source_refs": [
+        "report"
+      ],
+      "applicability": {
+        "context": "historical_report"
+      },
+      "basis": "operator_report",
+      "notes": "Meaning unknown. Do not interpret as a serial, SKU or board revision."
+    },
+    {
+      "id": "installed_module",
+      "property": "service.installed_module",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "sku",
+      "property": "service.sku",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "board_revision",
+      "property": "service.board_revision",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "installed_os",
+      "property": "service.installed_os",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "supply",
+      "kind": "power",
+      "name": "Power input",
+      "direction": "input",
+      "transport": "DC",
+      "connector": "USB-C",
+      "claim_refs": [
+        "vin",
+        "imin"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "boot",
+      "kind": "data",
+      "name": "eMMC service",
+      "direction": "bidirectional",
+      "transport": "USB",
+      "connector": "USB-C",
+      "claim_refs": [
+        "flash_mode",
+        "emmc"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "lan",
+      "kind": "data",
+      "name": "Gigabit Ethernet",
+      "direction": "bidirectional",
+      "transport": "Ethernet",
+      "connector": "RJ45",
+      "claim_refs": [
+        "net"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "radio",
+      "kind": "data",
+      "name": "Wireless interfaces",
+      "direction": "bidirectional",
+      "transport": "Wi-Fi / BLE",
+      "connector": null,
+      "claim_refs": [
+        "wireless"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "usb",
+      "kind": "data",
+      "name": "Host pair",
+      "direction": "bidirectional",
+      "transport": "USB 2.0",
+      "connector": "USB-A",
+      "claim_refs": [
+        "hosts"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "lcd",
+      "kind": "data",
+      "name": "Touch display",
+      "direction": "bidirectional",
+      "transport": "integrated",
+      "connector": null,
+      "claim_refs": [
+        "panel",
+        "diagonal",
+        "pixels",
+        "lcd_thermal"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "video",
+      "kind": "data",
+      "name": "External display",
+      "direction": "output",
+      "transport": "HDMI",
+      "connector": "micro-HDMI",
+      "claim_refs": [
+        "hdmi"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "camera",
+      "kind": "data",
+      "name": "Camera",
+      "direction": "input",
+      "transport": "MIPI CSI",
+      "connector": null,
+      "claim_refs": [
+        "csi"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "gpio",
+      "kind": "data",
+      "name": "Side header",
+      "direction": "bidirectional",
+      "transport": "GPIO",
+      "connector": "40-pin",
+      "claim_refs": [
+        "header",
+        "header_count",
+        "map_examples",
+        "pin_limit",
+        "total_limit"
+      ],
+      "protocol_refs": [
+        "map_ref",
+        "pins_ref"
+      ]
+    },
+    {
+      "id": "rear",
+      "kind": "data",
+      "name": "Vertical expansion",
+      "direction": "bidirectional",
+      "transport": "proprietary",
+      "connector": "rear expansion connector",
+      "claim_refs": [
+        "rear_bus",
+        "rear_pcie"
+      ],
+      "protocol_refs": [
+        "pins_ref"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "supply_min",
+      "kind": "dependency",
+      "scope_refs": [
+        "supply",
+        "imin"
+      ],
+      "when": null,
+      "assertion": {
+        "metric": "adapter_current_rating",
+        "op": "gte",
+        "value": 3,
+        "unit": "A"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "notes": "At regulated 5 V DC."
+    },
+    {
+      "id": "gpio_sum",
+      "kind": "shared_budget",
+      "scope_refs": [
+        "gpio",
+        "total_limit"
+      ],
+      "when": null,
+      "assertion": {
+        "metric": "gpio_current",
+        "op": "lte",
+        "value": 0.05,
+        "unit": "A",
+        "aggregate": "sum"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "pins"
+      ],
+      "notes": "Sum across GPIO pins, excluding supply pins."
+    },
+    {
+      "id": "gpio_pin",
+      "kind": "limit",
+      "scope_refs": [
+        "gpio",
+        "pin_limit"
+      ],
+      "when": null,
+      "assertion": {
+        "metric": "individual_gpio_current",
+        "op": "lte",
+        "value": 0.016,
+        "unit": "A"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "pins"
+      ],
+      "notes": "Per GPIO pin within shared budget."
+    },
+    {
+      "id": "screen_limit",
+      "kind": "limit",
+      "scope_refs": [
+        "lcd",
+        "lcd_thermal"
+      ],
+      "when": null,
+      "assertion": {
+        "metric": "lcd_operating_temperature",
+        "op": "lte",
+        "value": 60,
+        "unit": "degC"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "original"
+      ],
+      "notes": "Use the narrower LCD envelope with display active."
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "pins_ref",
+      "kind": "pinout",
+      "title": "Hardware and interfaces",
+      "url": "https://wiki.seeedstudio.com/reTerminal-hardware-interfaces-usage/",
+      "revision": null,
+      "source_refs": [
+        "pins"
+      ]
+    },
+    {
+      "id": "map_ref",
+      "kind": "pinout",
+      "title": "Header orientation diagram",
+      "url": "https://files.seeedstudio.com/wiki/ReTerminal/pinout-v2.jpg",
+      "revision": null,
+      "source_refs": [
+        "map"
+      ]
+    }
+  ]
+}

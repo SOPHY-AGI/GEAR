@@ -1,0 +1,1137 @@
+{
+  "schema_version": "0.1.0",
+  "identity": {
+    "model_id": "nvidia.jetson.agx_orin_64gb",
+    "manufacturer": "NVIDIA",
+    "family": "NVIDIA",
+    "model": "Jetson AGX Orin 64 GB Developer Kit",
+    "catalog_number": null,
+    "aliases": []
+  },
+  "scope": {
+    "hardware_revisions": [],
+    "firmware_versions": [],
+    "region": null,
+    "notes": "Developer kit with reference carrier. R36.4.4 examples are conditional. Physical identifiers and running stack unknown."
+  },
+  "classification": {
+    "category": "computer",
+    "tags": [
+      "jetson",
+      "edge_ai",
+      "gpu",
+      "nvme",
+      "can"
+    ],
+    "roles": [
+      "compute",
+      "communication",
+      "inference",
+      "orchestration"
+    ],
+    "scale": "micro"
+  },
+  "review": {
+    "last_reviewed": "2026-12-30",
+    "status": "draft",
+    "open_questions": [
+      "Match module and carrier part numbers and revisions against NVIDIA documentation.",
+      "Record BSP, JetPack packages, nvpmodel profile, boot device and current NVMe configuration privately.",
+      "Verify actual cooling trips, pinmux and transceiver before integration."
+    ]
+  },
+  "sources": [
+    {
+      "id": "orin",
+      "type": "manufacturer",
+      "title": "Jetson Orin specifications",
+      "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/",
+      "locator": "Developer Kit and AGX Orin 64GB columns",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "layout",
+      "type": "manufacturer",
+      "title": "Carrier layout",
+      "url": "https://docs.nvidia.com/jetson/agx-orin-devkit/user-guide/latest/hardware-layout.html",
+      "locator": "Connector list and locations",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "guide",
+      "type": "manufacturer",
+      "title": "Developer kit how-to",
+      "url": "https://docs.nvidia.com/jetson/agx-orin-devkit/user-guide/latest/howto.html",
+      "locator": "USB roles, PD source, debug UART and Force Recovery",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "carrier",
+      "type": "manufacturer",
+      "title": "NVIDIA download center",
+      "url": "https://developer.nvidia.com/embedded/downloads",
+      "locator": "Search SP-10900-001, AGX Orin Developer Kit Carrier Board Specification, power features and §3.6",
+      "revision": "v1.2",
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "bsp",
+      "type": "manufacturer",
+      "title": "Power and thermal management",
+      "url": "https://docs.nvidia.com/jetson/archives/r36.4.4/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html",
+      "locator": "NVP Model Clock Configuration for AGX Orin 64GB and Thermal Specifications",
+      "revision": "36.4.4",
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "can",
+      "type": "manufacturer",
+      "title": "Controller Area Network",
+      "url": "https://docs.nvidia.com/jetson/archives/r36.4.4/DeveloperGuide/HR/ControllerAreaNetworkCan.html",
+      "locator": "J30 pin table and transceiver requirements",
+      "revision": "36.4.4",
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "pack",
+      "type": "manufacturer",
+      "title": "JetPack 6.2.1",
+      "url": "https://developer.nvidia.com/embedded/jetpack-sdk-621",
+      "locator": "Release overview and alternative compute stack installation",
+      "revision": "6.2.1",
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "flash",
+      "type": "manufacturer",
+      "title": "Flashing support",
+      "url": "https://docs.nvidia.com/jetson/archives/r36.4.4/DeveloperGuide/SD/FlashingSupport.html",
+      "locator": "Board configuration, backup and external NVMe",
+      "revision": "36.4.4",
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "part",
+      "type": "manufacturer",
+      "title": "Partition configuration",
+      "url": "https://docs.nvidia.com/jetson/archives/r36.4.4/DeveloperGuide/AR/BootArchitecture/PartitionConfiguration.html",
+      "locator": "AGX Orin partition files and processor naming",
+      "revision": "36.4.4",
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "report",
+      "type": "field_observation",
+      "title": "Operator report summarized in field sheet",
+      "path": "README.md",
+      "locator": "Section 3, reported by 2026-12-30",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    }
+  ],
+  "claims": [
+    {
+      "id": "soc",
+      "property": "compute.soc",
+      "value": "T234",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "part",
+        "bsp"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "cpu",
+      "property": "compute.processor",
+      "value": "Arm Cortex-A78AE",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "orin"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "cores",
+      "property": "compute.cpu_core_count",
+      "value": 12,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "orin"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "gpu",
+      "property": "compute.accelerator",
+      "value": "NVIDIA Ampere",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "orin"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "cuda",
+      "property": "compute.cuda_core_count",
+      "value": 2048,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "orin"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "tensor",
+      "property": "compute.tensor_core_count",
+      "value": 64,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "orin"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "ram",
+      "property": "compute.ram_type",
+      "value": "LPDDR5",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "orin"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "capacity",
+      "property": "compute.ram_capacity",
+      "value": 64000000000,
+      "unit": "B",
+      "evidence": "INFERRED",
+      "source_refs": [
+        "orin"
+      ],
+      "applicability": {
+        "context": "catalog_label"
+      },
+      "basis": "calculation",
+      "notes": "64 GB × 1000000000 B/GB using SI label normalization. Binary capacity and usable bytes unconfirmed."
+    },
+    {
+      "id": "bus",
+      "property": "compute.memory_bus_width",
+      "value": 256,
+      "unit": "bit",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "orin"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "bw",
+      "property": "compute.memory_bandwidth",
+      "value": 204800000000,
+      "unit": "B/s",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "orin"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "204.8 GB/s, decimal peak."
+    },
+    {
+      "id": "emmc",
+      "property": "compute.flash_capacity",
+      "value": 64000000000,
+      "unit": "B",
+      "evidence": "INFERRED",
+      "source_refs": [
+        "orin"
+      ],
+      "applicability": {
+        "context": "catalog_label"
+      },
+      "basis": "calculation",
+      "notes": "64 GB × 1000000000 B/GB using SI label normalization. Binary capacity and usable bytes unconfirmed."
+    },
+    {
+      "id": "storage",
+      "property": "compute.storage_type",
+      "value": "eMMC 5.1",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "orin"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "nvme_history",
+      "property": "compute.storage_model",
+      "value": "Samsung 990 PRO 2 TB NVMe",
+      "unit": null,
+      "evidence": "OBSERVED",
+      "source_refs": [
+        "report"
+      ],
+      "applicability": {
+        "context": "historical_report"
+      },
+      "basis": "operator_report"
+    },
+    {
+      "id": "jp_history",
+      "property": "compute.jetpack_version",
+      "value": "6.2.1",
+      "unit": null,
+      "evidence": "OBSERVED",
+      "source_refs": [
+        "report"
+      ],
+      "applicability": {
+        "context": "historical_report"
+      },
+      "basis": "operator_report"
+    },
+    {
+      "id": "l4t",
+      "property": "compute.bundled_jetson_linux",
+      "value": "36.4.4",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "pack"
+      ],
+      "applicability": {
+        "context": "jetpack_6_2_1_bundle"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "module_part_number",
+      "property": "service.module_part_number",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "carrier_part_number",
+      "property": "service.carrier_part_number",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "installed_jetpack",
+      "property": "service.installed_jetpack",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "installed_l4t",
+      "property": "service.installed_l4t",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "profiles",
+      "property": "compute.power_profiles",
+      "value": [
+        "MAXN",
+        "15W",
+        "30W",
+        "50W"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "bsp"
+      ],
+      "applicability": {
+        "context": "r36_4_4_agx_orin_64gb"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Ordered by mode ID 0–3. Default ID 2. MAXN has no fixed budget in this table."
+    },
+    {
+      "id": "software_throttle",
+      "property": "environment.software_throttle",
+      "value": 99,
+      "unit": "degC",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "bsp"
+      ],
+      "applicability": {
+        "context": "r36_4_4_non_industrial"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "CPU and GPU thermal zones. Confirm active device tree."
+    },
+    {
+      "id": "hardware_throttle",
+      "property": "environment.hardware_throttle",
+      "value": 103,
+      "unit": "degC",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "bsp"
+      ],
+      "applicability": {
+        "context": "r36_4_4_non_industrial"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "CPU and GPU thermal zones. Confirm active device tree."
+    },
+    {
+      "id": "software_shutdown",
+      "property": "environment.software_shutdown",
+      "value": 104.5,
+      "unit": "degC",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "bsp"
+      ],
+      "applicability": {
+        "context": "r36_4_4_non_industrial"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "CPU and GPU thermal zones. Confirm active device tree."
+    },
+    {
+      "id": "hardware_shutdown",
+      "property": "environment.hardware_shutdown",
+      "value": 105,
+      "unit": "degC",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "bsp"
+      ],
+      "applicability": {
+        "context": "r36_4_4_non_industrial"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "CPU and GPU thermal zones. Confirm active device tree."
+    },
+    {
+      "id": "pd",
+      "property": "electrical.input.supported_transport",
+      "value": "USB PD sink on either Type-C port",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "guide"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "pd_supply",
+      "property": "electrical.input.adapter_profiles",
+      "value": [
+        {
+          "voltage_v": 20,
+          "current_a": 4.5
+        },
+        {
+          "voltage_v": 15,
+          "current_a": 3
+        },
+        {
+          "voltage_v": 14.8,
+          "current_a": 3
+        },
+        {
+          "voltage_v": 9,
+          "current_a": 3
+        },
+        {
+          "voltage_v": 5,
+          "current_a": 3
+        }
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "guide"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Bundled source offers. Sufficient operating power at every profile is not established."
+    },
+    {
+      "id": "early_adapter",
+      "property": "electrical.input.documented_adapter_voltage",
+      "value": 19,
+      "unit": "V",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "carrier"
+      ],
+      "applicability": {
+        "context": "sp_10900_001_v1_2"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Adapter description differs from the how-to PD list. Confirm actual label."
+    },
+    {
+      "id": "jack_range",
+      "property": "electrical.input.voltage_range",
+      "value": {
+        "min": 7,
+        "max": 20,
+        "min_inclusive": true,
+        "max_inclusive": true
+      },
+      "unit": "V",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "carrier"
+      ],
+      "applicability": {
+        "context": "sp_10900_001_v1_2"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "DC, reference carrier only. Confirm board and supply before use."
+    },
+    {
+      "id": "plug",
+      "property": "mechanical.connector_geometry",
+      "value": {
+        "outer_diameter": 5.5,
+        "inner_diameter": 2.5
+      },
+      "unit": "mm",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "layout"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "polarity",
+      "property": "electrical.input.polarity",
+      "value": "center_positive",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "layout"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "usb_roles",
+      "property": "communication.usb_ports",
+      "value": {
+        "j24": "Gen 2 host",
+        "j40": "Gen 2 host/device and flashing",
+        "type_a_ethernet_side": "2 × Gen 2",
+        "type_a_header_side": "2 × Gen 1"
+      },
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "layout",
+        "guide"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "uart_baud",
+      "property": "communication.baud_rate",
+      "value": 115200,
+      "unit": "Bd",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "guide"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "link",
+      "property": "communication.max_link_rate",
+      "value": 10000000000,
+      "unit": "bit/s",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "layout"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "expansion",
+      "property": "communication.pcie_gen4_lanes",
+      "value": {
+        "j1": 4,
+        "j505": 1,
+        "j6": 8
+      },
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "orin",
+        "layout"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "J6 mechanical x16."
+    },
+    {
+      "id": "camera",
+      "property": "communication.csi_2_lanes",
+      "value": 16,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "orin",
+        "layout"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "gpio",
+      "property": "communication.header_pin_count",
+      "value": 40,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "layout"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "can_pins",
+      "property": "communication.can_physical_pins",
+      "value": {
+        "can0": {
+          "rx": 29,
+          "tx": 31
+        },
+        "can1": {
+          "rx": 37,
+          "tx": 33
+        }
+      },
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "can"
+      ],
+      "applicability": {
+        "context": "reference_j30"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "phy",
+      "property": "communication.requires_can_transceiver",
+      "value": true,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "can"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "io",
+      "property": "communication.additional_connectors",
+      "value": {
+        "j10": "microSD UHS-I",
+        "j18": "DisplayPort MST",
+        "j13": "RTC backup",
+        "j42": "automation",
+        "j502": "JTAG",
+        "j511": "HD Audio",
+        "j9": "fan"
+      },
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "layout"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "dc",
+      "kind": "power",
+      "name": "J41",
+      "direction": "input",
+      "transport": "DC",
+      "connector": "barrel",
+      "claim_refs": [
+        "jack_range",
+        "plug",
+        "polarity"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "j24",
+      "kind": "data",
+      "name": "J24",
+      "direction": "bidirectional",
+      "transport": "USB 3.2",
+      "connector": "USB-C",
+      "claim_refs": [
+        "usb_roles"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "j24_pd",
+      "kind": "power",
+      "name": "J24 supply",
+      "direction": "input",
+      "transport": "USB PD",
+      "connector": "USB-C",
+      "claim_refs": [
+        "pd",
+        "pd_supply",
+        "early_adapter"
+      ],
+      "protocol_refs": [],
+      "parent_id": "j24"
+    },
+    {
+      "id": "j40",
+      "kind": "data",
+      "name": "J40",
+      "direction": "bidirectional",
+      "transport": "USB 3.2",
+      "connector": "USB-C",
+      "claim_refs": [
+        "usb_roles"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "j40_pd",
+      "kind": "power",
+      "name": "J40 supply",
+      "direction": "input",
+      "transport": "USB PD",
+      "connector": "USB-C",
+      "claim_refs": [
+        "pd",
+        "pd_supply",
+        "early_adapter"
+      ],
+      "protocol_refs": [],
+      "parent_id": "j40"
+    },
+    {
+      "id": "hosts",
+      "kind": "data",
+      "name": "Four host ports",
+      "direction": "bidirectional",
+      "transport": "USB 3.2",
+      "connector": "USB-A",
+      "claim_refs": [
+        "usb_roles"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "debug",
+      "kind": "data",
+      "name": "J26 debug UART",
+      "direction": "bidirectional",
+      "transport": "USB",
+      "connector": "Micro-B",
+      "claim_refs": [
+        "uart_baud"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "eth",
+      "kind": "data",
+      "name": "J17 Ethernet",
+      "direction": "bidirectional",
+      "transport": "10GBASE-T",
+      "connector": "RJ45",
+      "claim_refs": [
+        "link"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "j6",
+      "kind": "data",
+      "name": "J6",
+      "direction": "bidirectional",
+      "transport": "PCIe Gen4",
+      "connector": "x16",
+      "claim_refs": [
+        "expansion"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "j1",
+      "kind": "data",
+      "name": "J1",
+      "direction": "bidirectional",
+      "transport": "PCIe Gen4",
+      "connector": "M.2 Key M",
+      "claim_refs": [
+        "expansion",
+        "nvme_history"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "j505",
+      "kind": "data",
+      "name": "J505",
+      "direction": "bidirectional",
+      "transport": "PCIe Gen4",
+      "connector": "M.2 Key E",
+      "claim_refs": [
+        "expansion"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "csi",
+      "kind": "data",
+      "name": "J509 camera",
+      "direction": "input",
+      "transport": "MIPI CSI-2",
+      "connector": "J509",
+      "claim_refs": [
+        "camera"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "header",
+      "kind": "data",
+      "name": "J30 expansion",
+      "direction": "bidirectional",
+      "transport": "GPIO",
+      "connector": "40-pin",
+      "claim_refs": [
+        "gpio"
+      ],
+      "protocol_refs": [
+        "layout_ref"
+      ]
+    },
+    {
+      "id": "can_bus",
+      "kind": "data",
+      "name": "CAN0 and CAN1",
+      "direction": "bidirectional",
+      "transport": "CAN",
+      "connector": "J30",
+      "claim_refs": [
+        "can_pins",
+        "phy"
+      ],
+      "protocol_refs": [
+        "can_ref"
+      ],
+      "parent_id": "header"
+    },
+    {
+      "id": "j10",
+      "kind": "data",
+      "name": "J10 microSD",
+      "direction": "bidirectional",
+      "transport": "microSD",
+      "connector": "J10",
+      "claim_refs": [
+        "io"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "j18",
+      "kind": "data",
+      "name": "J18 DisplayPort",
+      "direction": "output",
+      "transport": "DisplayPort",
+      "connector": "J18",
+      "claim_refs": [
+        "io"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "j13",
+      "kind": "power",
+      "name": "J13 RTC backup",
+      "direction": "input",
+      "transport": "RTC backup",
+      "connector": "J13",
+      "claim_refs": [
+        "io"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "j42",
+      "kind": "data",
+      "name": "J42 automation",
+      "direction": "bidirectional",
+      "transport": "automation",
+      "connector": "J42",
+      "claim_refs": [
+        "io"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "j502",
+      "kind": "data",
+      "name": "J502 JTAG",
+      "direction": "bidirectional",
+      "transport": "JTAG",
+      "connector": "J502",
+      "claim_refs": [
+        "io"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "j511",
+      "kind": "data",
+      "name": "J511 HD Audio",
+      "direction": "bidirectional",
+      "transport": "HD Audio",
+      "connector": "J511",
+      "claim_refs": [
+        "io"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "j9",
+      "kind": "data",
+      "name": "J9 fan",
+      "direction": "bidirectional",
+      "transport": "fan",
+      "connector": "J9",
+      "claim_refs": [
+        "io"
+      ],
+      "protocol_refs": []
+    }
+  ],
+  "constraints": [
+    {
+      "id": "bus_phy",
+      "kind": "dependency",
+      "scope_refs": [
+        "can_bus",
+        "phy"
+      ],
+      "when": null,
+      "assertion": {
+        "metric": "external_transceiver",
+        "op": "eq",
+        "value": true
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "can"
+      ],
+      "notes": "Use a compatible 3.3 V CAN transceiver and verify pinmux before bus connection."
+    },
+    {
+      "id": "recovery",
+      "kind": "dependency",
+      "scope_refs": [
+        "j40",
+        "usb_roles"
+      ],
+      "when": {
+        "all": [
+          {
+            "field": "operation",
+            "op": "eq",
+            "value": "host_flash"
+          }
+        ]
+      },
+      "assertion": {
+        "metric": "force_recovery",
+        "op": "eq",
+        "value": true
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "guide",
+        "flash"
+      ],
+      "notes": "Use the device-capable port for host flashing."
+    },
+    {
+      "id": "dc_min",
+      "kind": "limit",
+      "scope_refs": [
+        "dc",
+        "jack_range"
+      ],
+      "when": null,
+      "assertion": {
+        "metric": "dc_input_voltage",
+        "op": "gte",
+        "value": 7,
+        "unit": "V"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "carrier"
+      ],
+      "notes": "J41 on the documented reference carrier only."
+    },
+    {
+      "id": "dc_max",
+      "kind": "limit",
+      "scope_refs": [
+        "dc",
+        "jack_range"
+      ],
+      "when": null,
+      "assertion": {
+        "metric": "dc_input_voltage",
+        "op": "lte",
+        "value": 20,
+        "unit": "V"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "carrier"
+      ],
+      "notes": "J41 on the documented reference carrier only."
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "layout_ref",
+      "kind": "pinout",
+      "title": "Carrier layout",
+      "url": "https://docs.nvidia.com/jetson/agx-orin-devkit/user-guide/latest/hardware-layout.html",
+      "revision": null,
+      "source_refs": [
+        "layout"
+      ]
+    },
+    {
+      "id": "can_ref",
+      "kind": "pinout",
+      "title": "Controller Area Network",
+      "url": "https://docs.nvidia.com/jetson/archives/r36.4.4/DeveloperGuide/HR/ControllerAreaNetworkCan.html",
+      "revision": "36.4.4",
+      "source_refs": [
+        "can"
+      ]
+    },
+    {
+      "id": "flash_ref",
+      "kind": "manual",
+      "title": "Flashing support",
+      "url": "https://docs.nvidia.com/jetson/archives/r36.4.4/DeveloperGuide/SD/FlashingSupport.html",
+      "revision": "36.4.4",
+      "source_refs": [
+        "flash"
+      ]
+    }
+  ]
+}

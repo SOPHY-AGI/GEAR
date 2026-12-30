@@ -1,0 +1,922 @@
+{
+  "schema_version": "0.1.0",
+  "identity": {
+    "model_id": "seeed.respeaker_flex_xvf3800_circular_4_xiao",
+    "manufacturer": "Seeed Studio",
+    "family": "SEEED",
+    "model": "reSpeaker Flex XVF3800 Circular-4 with XIAO ESP32S3",
+    "catalog_number": "100070894",
+    "aliases": []
+  },
+  "scope": {
+    "hardware_revisions": [],
+    "firmware_versions": [],
+    "region": null,
+    "notes": "Split circular four-microphone SKU with XIAO. Sample and channel profiles describe specific images. Loaded firmware unknown."
+  },
+  "classification": {
+    "category": "sensor",
+    "tags": [
+      "audio",
+      "microphone_array",
+      "xvf3800",
+      "xiao",
+      "ears"
+    ],
+    "roles": [
+      "sensing",
+      "audio_processing",
+      "communication"
+    ],
+    "scale": "micro"
+  },
+  "review": {
+    "last_reviewed": "2026-12-30",
+    "status": "draft",
+    "open_questions": [
+      "Read XVF3800 and XIAO versions and identify the active interface, firmware geometry and audio format.",
+      "Map microphone positions to channels and measure inter-device offset and drift against a shared stimulus.",
+      "Verify supply current requirements with the fitted amplifier load."
+    ]
+  },
+  "sources": [
+    {
+      "id": "sku",
+      "type": "manufacturer",
+      "title": "Circular-4 with XIAO",
+      "url": "https://www.seeedstudio.com/reSpeaker-Flex-XVF3800-Circular-4-with-XIAO-ESP32S3-p-6739.html",
+      "locator": "SKU 100070894, factory image note and core board specifications",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "flex",
+      "type": "manufacturer",
+      "title": "Flex setup and recovery",
+      "url": "https://wiki.seeedstudio.com/respeaker_flex_introduction/",
+      "locator": "Safe Mode, circular firmware rows, ALSA and host commands",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "xiao",
+      "type": "manufacturer",
+      "title": "Flex with XIAO",
+      "url": "https://wiki.seeedstudio.com/respeaker_flex_xiao_introduction/",
+      "locator": "Core board, circular array, FPC and I²S setup",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "firmware",
+      "type": "upstream_code",
+      "title": "Upstream Flex firmware guide",
+      "url": "https://github.com/respeaker/reSpeaker_Flex/blob/503bb34fb870b9bb6d62ea5b4520f1a5962952a0/xmos_firmwares/README.md",
+      "locator": "Image naming, I²S clocks, six-channel mapping and changelog",
+      "revision": "v1.0.5 guide",
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "example",
+      "type": "manufacturer",
+      "title": "Flex recording and playback",
+      "url": "https://wiki.seeedstudio.com/respeaker_flex_xiao_record_playback/",
+      "locator": "XIAO I²S example and pin assignments",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "control",
+      "type": "manufacturer",
+      "title": "Flex direction and voice activity",
+      "url": "https://wiki.seeedstudio.com/respeaker_flex_xiao_doa_vad/",
+      "locator": "XMOS_ADDR and DOA/VAD test sketch",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "mcu",
+      "type": "manufacturer",
+      "title": "XIAO ESP32S3",
+      "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/",
+      "locator": "Wireless specifications for the controller",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    }
+  ],
+  "claims": [
+    {
+      "id": "dsp",
+      "property": "compute.processor",
+      "value": "XMOS XVF3800",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "sku"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "host",
+      "property": "compute.controller",
+      "value": "XIAO ESP32-S3",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "sku"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "radio",
+      "property": "communication.supported_transport",
+      "value": [
+        "2.4 GHz Wi-Fi",
+        "Bluetooth LE 5.0"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "sku",
+        "mcu"
+      ],
+      "applicability": {
+        "context": "xiao_esp32s3"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "array",
+      "property": "audio.microphone_geometry",
+      "value": {
+        "count": 4,
+        "layout": "circular",
+        "type": "PDM MEMS"
+      },
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "sku",
+        "xiao"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "spacing",
+      "property": "audio.microphone_spacing",
+      "value": 44,
+      "unit": "mm",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "sku",
+        "xiao"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "diameter",
+      "property": "mechanical.array_diameter",
+      "value": 73,
+      "unit": "mm",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "sku"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "ribbon",
+      "property": "mechanical.fpc_pin_count",
+      "value": 24,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "xiao"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "pitch",
+      "property": "mechanical.fpc_pitch",
+      "value": 0.5,
+      "unit": "mm",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "xiao"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "processing",
+      "property": "audio.processing",
+      "value": [
+        "beamforming",
+        "360° DoA",
+        "AEC",
+        "AGC",
+        "VAD",
+        "noise suppression",
+        "dereverberation"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "sku"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "factory",
+      "property": "service.factory_firmware",
+      "value": "I2S",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "sku"
+      ],
+      "applicability": {
+        "context": "sku_100070894_as_shipped"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "catalog_rate",
+      "property": "audio.catalog_max_sample_rate",
+      "value": 16000,
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "sku"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Firmware guide separately documents 48 kHz streams."
+    },
+    {
+      "id": "usb",
+      "property": "communication.protocol_revision",
+      "value": "UAC 2.0",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "xiao"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "usb_stereo",
+      "property": "audio.stream_sample_rates",
+      "value": [
+        16000,
+        48000
+      ],
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "flex",
+        "firmware"
+      ],
+      "applicability": {
+        "context": "circular_usb_stereo"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "48 kHz USB uses upsampling per v1.0.5 changelog."
+    },
+    {
+      "id": "usb_example",
+      "property": "audio.host_sample_format",
+      "value": "S16_LE",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "flex"
+      ],
+      "applicability": {
+        "context": "usb_stereo_16khz_example"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "ALSA plughw example may convert formats."
+    },
+    {
+      "id": "usb_six",
+      "property": "audio.stream_sample_rate",
+      "value": 16000,
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "flex"
+      ],
+      "applicability": {
+        "context": "circular_usb_six_channel"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "mapping",
+      "property": "audio.channel_map",
+      "value": {
+        "processed": [
+          1,
+          2
+        ],
+        "raw": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "firmware"
+      ],
+      "applicability": {
+        "context": "circular_usb_six_channel"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "One-based channel indices. Physical mic order unconfirmed."
+    },
+    {
+      "id": "clocks",
+      "property": "audio.i2s_clock_source",
+      "value": "XVF3800",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "firmware"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "mclk",
+      "property": "audio.master_clock",
+      "value": 24576000,
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "firmware"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "i2s_rates",
+      "property": "audio.stream_sample_rates",
+      "value": [
+        16000,
+        48000
+      ],
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "flex",
+        "firmware"
+      ],
+      "applicability": {
+        "context": "circular_i2s_stereo"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "LRCLK for corresponding stereo firmware. BCLK is 64 times LRCLK."
+    },
+    {
+      "id": "i2s_bits",
+      "property": "audio.sample_width",
+      "value": 32,
+      "unit": "bit",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "example"
+      ],
+      "applicability": {
+        "context": "xiao_16khz_stereo_example"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "i2s_gpio",
+      "property": "communication.i2s_gpio",
+      "value": {
+        "bclk": 8,
+        "ws": 7,
+        "xiao_rx": 43,
+        "xiao_tx": 44
+      },
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "example"
+      ],
+      "applicability": {
+        "context": "xiao_example"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "address",
+      "property": "communication.i2c_address",
+      "value": "0x2C",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "control"
+      ],
+      "applicability": {
+        "context": "doa_vad_example"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "XVF3800 control target. Check firmware-specific command IDs."
+    },
+    {
+      "id": "dfu",
+      "property": "service.dfu_transport",
+      "value": {
+        "usb": [
+          "USB"
+        ],
+        "i2s": [
+          "I2C"
+        ],
+        "safe_mode": [
+          "USB",
+          "I2C"
+        ]
+      },
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "flex"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "low_voltage",
+      "property": "electrical.input.nominal_voltage",
+      "value": 5,
+      "unit": "V",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "sku"
+      ],
+      "applicability": {
+        "context": "usb_c_or_5v_jst"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "high_voltage",
+      "property": "electrical.input.nominal_voltage",
+      "value": 12,
+      "unit": "V",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "sku",
+        "xiao"
+      ],
+      "applicability": {
+        "context": "dedicated_two_pin_terminal"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "out",
+      "property": "audio.outputs",
+      "value": [
+        "3.5 mm headphones",
+        "two-pin amplified speaker"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "sku",
+        "xiao"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "debug",
+      "property": "service.debug_interface",
+      "value": "XTAG pads",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "xiao"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "installed_firmware",
+      "property": "service.installed_firmware",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "active_mode",
+      "property": "service.active_mode",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "physical_channel_order",
+      "property": "service.physical_channel_order",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "clock_synchronization",
+      "property": "service.clock_synchronization",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "supply_current_requirement",
+      "property": "service.supply_current_requirement",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "mics",
+      "kind": "data",
+      "name": "Detachable microphone board",
+      "direction": "input",
+      "transport": "PDM",
+      "connector": "24-pin FPC",
+      "claim_refs": [
+        "array",
+        "ribbon",
+        "pitch",
+        "spacing"
+      ],
+      "protocol_refs": [
+        "xiao_ref"
+      ]
+    },
+    {
+      "id": "usbc",
+      "kind": "data",
+      "name": "Core audio and recovery",
+      "direction": "bidirectional",
+      "transport": "USB",
+      "connector": "USB-C",
+      "claim_refs": [
+        "usb",
+        "usb_stereo",
+        "usb_example",
+        "usb_six",
+        "mapping",
+        "dfu"
+      ],
+      "protocol_refs": [
+        "firmware_ref",
+        "flex_ref"
+      ]
+    },
+    {
+      "id": "internal",
+      "kind": "data",
+      "name": "Internal USB route",
+      "direction": "bidirectional",
+      "transport": "USB",
+      "connector": "PH2.0",
+      "claim_refs": [
+        "usb",
+        "usb_stereo",
+        "usb_six",
+        "mapping",
+        "dfu"
+      ],
+      "protocol_refs": [
+        "firmware_ref"
+      ]
+    },
+    {
+      "id": "five",
+      "kind": "power",
+      "name": "Low voltage supply",
+      "direction": "input",
+      "transport": "DC",
+      "connector": "USB-C or 5 V JST",
+      "claim_refs": [
+        "low_voltage"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "terminal",
+      "kind": "power",
+      "name": "External supply",
+      "direction": "input",
+      "transport": "DC",
+      "connector": "12 V two-pin terminal",
+      "claim_refs": [
+        "high_voltage"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "audio",
+      "kind": "data",
+      "name": "XIAO audio",
+      "direction": "bidirectional",
+      "transport": "I2S",
+      "connector": "XIAO pads",
+      "claim_refs": [
+        "factory",
+        "clocks",
+        "mclk",
+        "i2s_rates",
+        "i2s_bits",
+        "i2s_gpio"
+      ],
+      "protocol_refs": [
+        "firmware_ref",
+        "example_ref"
+      ]
+    },
+    {
+      "id": "control_bus",
+      "kind": "data",
+      "name": "XMOS control",
+      "direction": "bidirectional",
+      "transport": "I2C",
+      "connector": "XIAO pads",
+      "claim_refs": [
+        "address",
+        "processing",
+        "dfu"
+      ],
+      "protocol_refs": [
+        "control_ref"
+      ]
+    },
+    {
+      "id": "wireless",
+      "kind": "data",
+      "name": "XIAO radio",
+      "direction": "bidirectional",
+      "transport": "Wi-Fi / BLE",
+      "connector": null,
+      "claim_refs": [
+        "host",
+        "radio"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "aux",
+      "kind": "data",
+      "name": "Headphones",
+      "direction": "output",
+      "transport": "analog",
+      "connector": "3.5 mm",
+      "claim_refs": [
+        "out"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "speaker",
+      "kind": "data",
+      "name": "Amplifier output",
+      "direction": "output",
+      "transport": "analog",
+      "connector": "two-pin speaker",
+      "claim_refs": [
+        "out"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "xtag",
+      "kind": "data",
+      "name": "XMOS debug",
+      "direction": "bidirectional",
+      "transport": "XTAG",
+      "connector": "pads",
+      "claim_refs": [
+        "debug"
+      ],
+      "protocol_refs": []
+    }
+  ],
+  "constraints": [
+    {
+      "id": "six_usb",
+      "kind": "dependency",
+      "scope_refs": [
+        "usbc",
+        "internal",
+        "mapping",
+        "usb_six"
+      ],
+      "when": {
+        "all": [
+          {
+            "field": "capture_channels",
+            "op": "eq",
+            "value": 6
+          }
+        ]
+      },
+      "assertion": {
+        "metric": "audio_transport",
+        "op": "eq",
+        "value": "USB"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "firmware",
+        "flex"
+      ],
+      "notes": "Six-channel image requires USB."
+    },
+    {
+      "id": "firmware_geometry",
+      "kind": "compatibility",
+      "scope_refs": [
+        "mics",
+        "array"
+      ],
+      "when": null,
+      "assertion": {
+        "metric": "firmware_geometry",
+        "op": "eq",
+        "value": "c"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "firmware"
+      ],
+      "notes": "Choose the circular geometry code in the versioned firmware naming scheme."
+    },
+    {
+      "id": "low_input",
+      "kind": "safety",
+      "scope_refs": [
+        "five",
+        "low_voltage"
+      ],
+      "when": null,
+      "assertion": {
+        "metric": "nominal_input_voltage",
+        "op": "eq",
+        "value": 5,
+        "unit": "V"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "sku"
+      ],
+      "notes": "Keep the 12 V supply off USB and the 5 V JST."
+    },
+    {
+      "id": "master",
+      "kind": "dependency",
+      "scope_refs": [
+        "audio",
+        "clocks"
+      ],
+      "when": {
+        "all": [
+          {
+            "field": "audio_transport",
+            "op": "eq",
+            "value": "I2S"
+          }
+        ]
+      },
+      "assertion": {
+        "metric": "i2s_clock_source",
+        "op": "eq",
+        "value": "XVF3800"
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "firmware"
+      ],
+      "notes": "XIAO receives clocks in the documented master image."
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "flex_ref",
+      "kind": "manual",
+      "title": "Flex setup and recovery",
+      "url": "https://wiki.seeedstudio.com/respeaker_flex_introduction/",
+      "revision": null,
+      "source_refs": [
+        "flex"
+      ]
+    },
+    {
+      "id": "xiao_ref",
+      "kind": "pinout",
+      "title": "Flex with XIAO",
+      "url": "https://wiki.seeedstudio.com/respeaker_flex_xiao_introduction/",
+      "revision": null,
+      "source_refs": [
+        "xiao"
+      ]
+    },
+    {
+      "id": "firmware_ref",
+      "kind": "protocol",
+      "title": "Upstream Flex firmware guide",
+      "url": "https://github.com/respeaker/reSpeaker_Flex/blob/503bb34fb870b9bb6d62ea5b4520f1a5962952a0/xmos_firmwares/README.md",
+      "revision": "v1.0.5 guide",
+      "source_refs": [
+        "firmware"
+      ]
+    },
+    {
+      "id": "example_ref",
+      "kind": "example",
+      "title": "Flex recording and playback",
+      "url": "https://wiki.seeedstudio.com/respeaker_flex_xiao_record_playback/",
+      "revision": null,
+      "source_refs": [
+        "example"
+      ]
+    },
+    {
+      "id": "control_ref",
+      "kind": "example",
+      "title": "Flex direction and voice activity",
+      "url": "https://wiki.seeedstudio.com/respeaker_flex_xiao_doa_vad/",
+      "revision": null,
+      "source_refs": [
+        "control"
+      ]
+    }
+  ]
+}
