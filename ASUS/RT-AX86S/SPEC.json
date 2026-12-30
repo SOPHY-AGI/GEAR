@@ -1,0 +1,691 @@
+{
+  "schema_version": "0.1.0",
+  "identity": {
+    "model_id": "asus.rt_ax86s",
+    "manufacturer": "ASUS",
+    "family": "ASUS",
+    "model": "RT-AX86S",
+    "catalog_number": null,
+    "aliases": [
+      "AX5700 dual-band Wi-Fi 6 router"
+    ]
+  },
+  "scope": {
+    "hardware_revisions": [],
+    "firmware_versions": [],
+    "region": null,
+    "notes": "S variant only. Adapter and feature availability depend on unit and firmware."
+  },
+  "classification": {
+    "category": "network_device",
+    "tags": [
+      "router",
+      "wifi_6",
+      "ethernet",
+      "aimesh"
+    ],
+    "roles": [
+      "communication",
+      "routing"
+    ],
+    "scale": "micro"
+  },
+  "review": {
+    "last_reviewed": "2026-12-30",
+    "status": "draft",
+    "open_questions": [
+      "Read the hardware revision, firmware build, operating mode and matching adapter output.",
+      "Check which diagnostic menus are present and confirm backup availability before service."
+    ]
+  },
+  "sources": [
+    {
+      "id": "series",
+      "type": "manufacturer",
+      "title": "ASUS AX86 series specifications",
+      "url": "https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/rt-ax86u/techspec/",
+      "locator": "RT-AX86S rows for processor, memory, ports and power, shared radio and operating modes",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "manual",
+      "type": "manufacturer",
+      "title": "RT-AX86S user guide",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/wireless/RT-AX86S/E19942_RT-AX86S_UM_WEB.pdf?model=rt-ax86s",
+      "locator": "pp. 7–8 and §§4.6, 4.7, 5.2",
+      "revision": "E19942",
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "tools",
+      "type": "manufacturer",
+      "title": "ASUSWRT network analysis",
+      "url": "https://www.asus.com/ca-en/support/faq/1011924/",
+      "locator": "LAN access and Network Tools, conditional on firmware",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "support",
+      "type": "manufacturer",
+      "title": "RT-AX86S support",
+      "url": "https://www.asus.com/supportonly/rt-ax86s/helpdesk_download/",
+      "locator": "Model downloads and utilities",
+      "revision": null,
+      "accessed_on": "2026-12-30"
+    }
+  ],
+  "claims": [
+    {
+      "id": "cores",
+      "property": "compute.cpu_core_count",
+      "value": 2,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "clock",
+      "property": "compute.clock_frequency",
+      "value": 1800000000,
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "ram",
+      "property": "compute.ram_capacity",
+      "value": 512000000,
+      "unit": "B",
+      "evidence": "INFERRED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "catalog_label"
+      },
+      "basis": "calculation",
+      "notes": "512 MB × 1000000 B/MB using SI label normalization. Binary capacity and usable bytes unconfirmed."
+    },
+    {
+      "id": "flash",
+      "property": "compute.flash_capacity",
+      "value": 256000000,
+      "unit": "B",
+      "evidence": "INFERRED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "catalog_label"
+      },
+      "basis": "calculation",
+      "notes": "256 MB × 1000000 B/MB using SI label normalization. Binary capacity and usable bytes unconfirmed."
+    },
+    {
+      "id": "radio",
+      "property": "communication.wireless_standard",
+      "value": "802.11ax",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "low_band",
+      "property": "communication.band",
+      "value": 2400000000,
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "low_mimo",
+      "property": "communication.mimo",
+      "value": {
+        "tx": 3,
+        "rx": 3
+      },
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "low_phy",
+      "property": "communication.max_phy_rate",
+      "value": 861000000,
+      "unit": "bit/s",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Advertised PHY maximum on this band."
+    },
+    {
+      "id": "high_band",
+      "property": "communication.band",
+      "value": 5000000000,
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "high_mimo",
+      "property": "communication.mimo",
+      "value": {
+        "tx": 4,
+        "rx": 4
+      },
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "high_phy",
+      "property": "communication.max_phy_rate",
+      "value": 4804000000,
+      "unit": "bit/s",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Advertised PHY maximum on this band."
+    },
+    {
+      "id": "widths",
+      "property": "communication.channel_widths",
+      "value": [
+        20000000,
+        40000000,
+        80000000,
+        160000000
+      ],
+      "unit": "Hz",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Radio and region dependent."
+    },
+    {
+      "id": "modes",
+      "property": "communication.operating_modes",
+      "value": [
+        "router",
+        "access_point",
+        "media_bridge",
+        "repeater",
+        "aimesh_node"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "rates",
+      "property": "communication.link_rates",
+      "value": [
+        10000000,
+        100000000,
+        1000000000
+      ],
+      "unit": "bit/s",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "wan_count",
+      "property": "communication.port_count",
+      "value": 1,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "wan"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "lan_count",
+      "property": "communication.port_count",
+      "value": 4,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series"
+      ],
+      "applicability": {
+        "context": "lan"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "slow_usb_type",
+      "property": "communication.supported_transport",
+      "value": "USB 2.0",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series",
+        "manual"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "fast_usb_type",
+      "property": "communication.supported_transport",
+      "value": "USB 3.2 Gen 1",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series",
+        "manual"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "adapters",
+      "property": "electrical.input.adapter_profiles",
+      "value": [
+        {
+          "voltage_v": 12,
+          "max_current_a": 3
+        },
+        {
+          "voltage_v": 19.5,
+          "max_current_a": 2.31
+        }
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series",
+        "manual"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation",
+      "notes": "Alternative adapter outputs. Check unit label and original supply."
+    },
+    {
+      "id": "ambient",
+      "property": "environment.operating_temperature",
+      "value": {
+        "min": 0,
+        "max": 40,
+        "min_inclusive": true,
+        "max_inclusive": true
+      },
+      "unit": "degC",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "gui",
+      "property": "service.diagnostic_capability",
+      "value": [
+        "general_log",
+        "dhcp_leases",
+        "wireless_log",
+        "routing_table"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "volatile",
+      "property": "service.log_survives_reboot",
+      "value": false,
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "analysis",
+      "property": "service.diagnostic_capability",
+      "value": [
+        "ping",
+        "traceroute",
+        "nslookup"
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "tools"
+      ],
+      "applicability": {
+        "context": "asuswrt_if_present"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "recovery",
+      "property": "service.recovery_mode",
+      "value": "Firmware Restoration with slowly flashing power LED",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual",
+        "support"
+      ],
+      "applicability": {
+        "context": "manufacturer_baseline"
+      },
+      "basis": "manufacturer_documentation"
+    },
+    {
+      "id": "hw",
+      "property": "service.hardware_revision",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    },
+    {
+      "id": "fw",
+      "property": "service.installed_firmware",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {
+        "context": "unresolved"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "lowradio",
+      "kind": "data",
+      "name": "2.4 GHz",
+      "direction": "bidirectional",
+      "transport": "Wi-Fi",
+      "connector": null,
+      "claim_refs": [
+        "radio",
+        "low_band",
+        "low_mimo",
+        "low_phy",
+        "modes",
+        "widths"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "highradio",
+      "kind": "data",
+      "name": "5.0 GHz",
+      "direction": "bidirectional",
+      "transport": "Wi-Fi",
+      "connector": null,
+      "claim_refs": [
+        "radio",
+        "high_band",
+        "high_mimo",
+        "high_phy",
+        "modes",
+        "widths"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "wan",
+      "kind": "data",
+      "name": "WAN",
+      "direction": "bidirectional",
+      "transport": "Ethernet",
+      "connector": "RJ45",
+      "claim_refs": [
+        "rates",
+        "wan_count"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "lan",
+      "kind": "data",
+      "name": "LAN",
+      "direction": "bidirectional",
+      "transport": "Ethernet",
+      "connector": "RJ45",
+      "claim_refs": [
+        "rates",
+        "lan_count"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "slow_usb",
+      "kind": "data",
+      "name": "USB 2.0",
+      "direction": "bidirectional",
+      "transport": "USB 2.0",
+      "connector": "USB-A",
+      "claim_refs": [
+        "slow_usb_type"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "fast_usb",
+      "kind": "data",
+      "name": "USB 3.2 Gen 1",
+      "direction": "bidirectional",
+      "transport": "USB 3.2 Gen 1",
+      "connector": "USB-A",
+      "claim_refs": [
+        "fast_usb_type"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "supply",
+      "kind": "power",
+      "name": "Adapter input",
+      "direction": "input",
+      "transport": "DC",
+      "connector": "DC IN",
+      "claim_refs": [
+        "adapters"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "admin",
+      "kind": "data",
+      "name": "Authenticated local ASUSWRT",
+      "direction": "bidirectional",
+      "transport": "Web GUI",
+      "connector": null,
+      "claim_refs": [
+        "gui",
+        "volatile",
+        "analysis"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "rescue",
+      "kind": "data",
+      "name": "Firmware Restoration",
+      "direction": "bidirectional",
+      "transport": "Ethernet",
+      "connector": "RJ45",
+      "claim_refs": [
+        "recovery"
+      ],
+      "protocol_refs": [
+        "manual_ref"
+      ],
+      "parent_id": "lan"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "match",
+      "kind": "compatibility",
+      "scope_refs": [
+        "supply",
+        "adapters"
+      ],
+      "when": null,
+      "assertion": {
+        "metric": "adapter_matches_unit",
+        "op": "eq",
+        "value": true
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "series",
+        "manual"
+      ],
+      "notes": "Use the bundled supply. The two listed outputs do not imply a continuous input range."
+    },
+    {
+      "id": "restore",
+      "kind": "dependency",
+      "scope_refs": [
+        "rescue",
+        "recovery"
+      ],
+      "when": {
+        "all": [
+          {
+            "field": "operation",
+            "op": "eq",
+            "value": "firmware_restoration"
+          }
+        ]
+      },
+      "assertion": {
+        "metric": "rescue_mode",
+        "op": "eq",
+        "value": true
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "manual"
+      ],
+      "notes": "Slow power LED blink required for Firmware Restoration."
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "manual_ref",
+      "kind": "manual",
+      "title": "RT-AX86S user guide",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/wireless/RT-AX86S/E19942_RT-AX86S_UM_WEB.pdf?model=rt-ax86s",
+      "revision": "E19942",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    {
+      "id": "support_ref",
+      "kind": "service",
+      "title": "RT-AX86S support",
+      "url": "https://www.asus.com/supportonly/rt-ax86s/helpdesk_download/",
+      "revision": null,
+      "source_refs": [
+        "support"
+      ]
+    }
+  ]
+}
