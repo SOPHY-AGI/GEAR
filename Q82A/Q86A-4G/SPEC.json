@@ -1,0 +1,387 @@
+{
+  "schema_version": "0.1.0",
+  "identity": {
+    "model_id": "q82a.q86a-4g",
+    "manufacturer": "HK EKO ELECTRONICS LIMITED",
+    "family": "Q82A 4G LTE solar trail cameras",
+    "model": "Q86A-4G",
+    "catalog_number": null,
+    "aliases": [
+      "Q82A-4G FCC hardware family"
+    ]
+  },
+  "scope": {
+    "hardware_revisions": [
+      "Q82A_MAIN_V1.0"
+    ],
+    "firmware_versions": [
+      "Q82ANALK_115_164"
+    ],
+    "region": "US",
+    "notes": "Retail Q86A-4G unit cross-referenced to FCC family Q82A-4G; retail firmware and provisioning equivalence remain to be verified."
+  },
+  "classification": {
+    "category": "cellular_trail_camera",
+    "tags": [
+      "camera",
+      "solar",
+      "lte-cat-1",
+      "embedded-linux-candidate"
+    ],
+    "roles": [
+      "image_capture",
+      "remote_monitoring",
+      "cellular_telemetry"
+    ],
+    "scale": "edge"
+  },
+  "review": {
+    "last_reviewed": "2026-12-25",
+    "status": "draft",
+    "open_questions": [
+      "Identify the Axera host processor.",
+      "Determine the metal card socket function.",
+      "Map candidate test pads and determine whether UART belongs to the host or modem.",
+      "Determine local/offline operation and vendor-cloud dependencies."
+    ]
+  },
+  "sources": [
+    {
+      "id": "fcc-filing",
+      "type": "regulatory",
+      "title": "FCC filing 2BR3K-CAM-Q82A-4G",
+      "url": "https://fccid.io/2BR3K-CAM-Q82A-4G",
+      "locator": "application exhibits and model declaration",
+      "revision": null,
+      "accessed_on": "2026-12-25"
+    },
+    {
+      "id": "fcc-internal",
+      "type": "regulatory",
+      "title": "Q82A-4G internal photographs",
+      "url": "https://fccid.io/document/9436021",
+      "locator": "PCB photographs; see also exhibit 9436022",
+      "revision": "PTC26031024",
+      "accessed_on": "2026-12-25"
+    },
+    {
+      "id": "fcc-manual",
+      "type": "regulatory",
+      "title": "Q82A-4G user manual exhibit",
+      "url": "https://fccid.io/2BR3K-CAM-Q82A-4G/User-Manual/13-Q82A-4G-Users-Manual-9435999",
+      "locator": "setup, charging and SIM description",
+      "revision": null,
+      "accessed_on": "2026-12-25"
+    },
+    {
+      "id": "fcc-test-report",
+      "type": "regulatory",
+      "title": "Q82A-4G FCC test report",
+      "url": "https://device.report/m/8cd0bae98a0348f62a6e3074d5c1fdd9ba9a83a22867194037941ce3be7c21bd",
+      "locator": "equipment under test configuration",
+      "revision": "PTC26031024",
+      "accessed_on": "2026-12-25"
+    },
+    {
+      "id": "simcom-a7670",
+      "type": "manufacturer",
+      "title": "SIMCom A7670 series product page",
+      "url": "https://en.simcom.com/product/A7670X.html",
+      "locator": "interfaces and LTE Cat 1 family description",
+      "revision": null,
+      "accessed_on": "2026-12-25"
+    },
+    {
+      "id": "field-unit",
+      "type": "field_observation",
+      "title": "Owned retail Q86A-4G unit and packaging",
+      "url": null,
+      "locator": "external labels and supplied solar panel",
+      "revision": null,
+      "accessed_on": "2026-12-25"
+    }
+  ],
+  "claims": [
+    {
+      "id": "retail-model",
+      "property": "identity.retail_model",
+      "value": "Q86A-4G",
+      "unit": null,
+      "evidence": "OBSERVED",
+      "source_refs": [
+        "field-unit"
+      ],
+      "applicability": {},
+      "basis": "label_observation"
+    },
+    {
+      "id": "fcc-id",
+      "property": "identity.fcc_id",
+      "value": "2BR3K-CAM-Q82A-4G",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "fcc-filing"
+      ],
+      "applicability": {},
+      "basis": "regulatory_filing"
+    },
+    {
+      "id": "modem",
+      "property": "compute.cellular_module",
+      "value": "SIMCom A7670NA",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "fcc-internal"
+      ],
+      "applicability": {},
+      "basis": "component_marking"
+    },
+    {
+      "id": "lte-class",
+      "property": "communication.cellular_class",
+      "value": "LTE Cat 1",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "simcom-a7670"
+      ],
+      "applicability": {},
+      "basis": "module_family_specification"
+    },
+    {
+      "id": "lte-bands",
+      "property": "communication.cellular_bands",
+      "value": [
+        2,
+        4,
+        5,
+        12,
+        13,
+        66
+      ],
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "fcc-test-report"
+      ],
+      "applicability": {
+        "region": "US",
+        "hardware_revision": "Q82A_MAIN_V1.0"
+      },
+      "basis": "regulatory_test_configuration"
+    },
+    {
+      "id": "battery-capacity",
+      "property": "electrical.storage.rated_capacity",
+      "value": 6000,
+      "unit": "mAh",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "fcc-test-report"
+      ],
+      "applicability": {},
+      "basis": "regulatory_test_configuration"
+    },
+    {
+      "id": "supply-voltage",
+      "property": "electrical.input.nominal_voltage",
+      "value": 5,
+      "unit": "V",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "fcc-test-report"
+      ],
+      "applicability": {},
+      "basis": "regulatory_test_configuration"
+    },
+    {
+      "id": "supply-current",
+      "property": "electrical.input.rated_current",
+      "value": 1,
+      "unit": "A",
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "fcc-test-report"
+      ],
+      "applicability": {},
+      "basis": "regulatory_test_configuration"
+    },
+    {
+      "id": "module-uart",
+      "property": "communication.module_interface",
+      "value": "UART",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "simcom-a7670"
+      ],
+      "applicability": {
+        "component": "A7670 family"
+      },
+      "basis": "module_family_specification",
+      "notes": "Capability of the cellular module; PCB breakout and logic level are not established."
+    },
+    {
+      "id": "module-usb",
+      "property": "communication.module_interface",
+      "value": "USB",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "simcom-a7670"
+      ],
+      "applicability": {
+        "component": "A7670 family"
+      },
+      "basis": "module_family_specification"
+    },
+    {
+      "id": "host-modem-link",
+      "property": "communication.host_modem_transport",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "USB, UART, both, or another link must be traced."
+    },
+    {
+      "id": "card-socket",
+      "property": "storage.card_socket_function",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "Visible metal socket is not yet identified as TF/microSD, SIM or service media."
+    },
+    {
+      "id": "wifi",
+      "property": "communication.wifi_support",
+      "value": null,
+      "unit": null,
+      "evidence": "PENDING",
+      "source_refs": [],
+      "applicability": {},
+      "basis": "unresolved",
+      "notes": "No supported Wi-Fi mode has been established."
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "usb-c-power",
+      "name": "Camera charging input",
+      "kind": "power",
+      "direction": "input",
+      "transport": "DC",
+      "connector": "USB-C",
+      "claim_refs": [
+        "supply-voltage",
+        "supply-current"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "lte",
+      "name": "Cellular radio",
+      "kind": "communication",
+      "direction": "bidirectional",
+      "transport": "LTE Cat 1",
+      "connector": "external antenna",
+      "claim_refs": [
+        "modem",
+        "lte-class",
+        "lte-bands"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "module-uart-if",
+      "name": "A7670 family UART",
+      "kind": "communication",
+      "direction": "bidirectional",
+      "transport": "UART",
+      "connector": null,
+      "claim_refs": [
+        "module-uart",
+        "host-modem-link"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "module-usb-if",
+      "name": "A7670 family USB",
+      "kind": "communication",
+      "direction": "bidirectional",
+      "transport": "USB",
+      "connector": null,
+      "claim_refs": [
+        "module-usb",
+        "host-modem-link"
+      ],
+      "protocol_refs": []
+    },
+    {
+      "id": "card-slot",
+      "name": "Internal metal card socket",
+      "kind": "storage_or_provisioning",
+      "direction": "bidirectional",
+      "transport": null,
+      "connector": "card socket",
+      "claim_refs": [
+        "card-socket"
+      ],
+      "protocol_refs": []
+    }
+  ],
+  "constraints": [
+    {
+      "id": "probe-level",
+      "kind": "service_safety",
+      "scope_refs": [
+        "module-uart-if",
+        "module-usb-if"
+      ],
+      "when": "before connecting a logic adapter",
+      "assertion": {
+        "require": [
+          "identify ground with power removed",
+          "measure idle voltage",
+          "begin receive-only through a level-safe high-impedance interface"
+        ]
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "simcom-a7670"
+      ],
+      "notes": "Module capability does not establish board pad voltage, ownership or pinout."
+    },
+    {
+      "id": "identifier-hygiene",
+      "kind": "privacy",
+      "scope_refs": [
+        "lte"
+      ],
+      "when": "publishing evidence",
+      "assertion": {
+        "exclude": [
+          "IMEI",
+          "ICCID",
+          "activation QR codes",
+          "credentials",
+          "precise deployment location"
+        ]
+      },
+      "evidence": "OBSERVED",
+      "source_refs": [
+        "field-unit"
+      ]
+    }
+  ],
+  "artifacts": []
+}
+
