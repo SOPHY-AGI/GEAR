@@ -34,8 +34,9 @@
     "last_reviewed": "2026-12-30",
     "status": "draft",
     "open_questions": [
-      "Read XVF3800 and XIAO versions and identify the active interface, firmware geometry and audio format.",
-      "Map microphone positions to channels and measure inter-device offset and drift against a shared stimulus.",
+      "Read XVF3800 and XIAO versions and identify the active interface, installed firmware geometry and audio format.",
+      "Read and archive the active CH3–CH6 route tuples before calibration.",
+      "Map physical microphone positions to verified active channels and measure inter-device offset and drift against a shared stimulus.",
       "Verify supply current requirements with the fitted amplifier load."
     ]
   },
@@ -101,6 +102,15 @@
       "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/",
       "locator": "Wireless specifications for the controller",
       "revision": null,
+      "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "ears",
+      "type": "upstream_code",
+      "title": "EARS Flex integration canon",
+      "url": "https://github.com/SYSTEMS-OPERATOR/EARS/tree/b3f008b42ad6952f822dd93b4d85cc528057c1e7/hardware/respeaker_flex",
+      "locator": "firmware_matrix.json and compatibility_notes.json; v1.0.5 baseline and six-channel direct-output routing policy",
+      "revision": "b3f008b42ad6952f822dd93b4d85cc528057c1e7",
       "accessed_on": "2026-12-30"
     }
   ],
@@ -342,13 +352,13 @@
     },
     {
       "id": "mapping",
-      "property": "audio.channel_map",
+      "property": "audio.default_channel_map",
       "value": {
         "processed": [
           1,
           2
         ],
-        "raw": [
+        "raw_signals": [
           3,
           4,
           5,
@@ -358,13 +368,14 @@
       "unit": null,
       "evidence": "VERIFIED",
       "source_refs": [
-        "firmware"
+        "firmware",
+        "ears"
       ],
       "applicability": {
-        "context": "circular_usb_six_channel"
+        "context": "circular_usb_six_channel_factory_default"
       },
-      "basis": "manufacturer_documentation",
-      "notes": "One-based channel indices. Physical mic order unconfirmed."
+      "basis": "manufacturer_documentation_and_project_review",
+      "notes": "One-based channel indices. This is the documented default route, not an invariant active mapping. Flex v1.0.2+ can independently reroute CH3–CH6 and saved configuration may persist. Physical microphone order is unconfirmed."
     },
     {
       "id": "clocks",
@@ -601,6 +612,53 @@
       "applicability": {
         "context": "unresolved"
       }
+    },
+    {
+      "id": "ears_baseline",
+      "property": "service.project_firmware_baseline",
+      "value": "1.0.5",
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "firmware",
+        "ears"
+      ],
+      "applicability": {
+        "context": "ears_project_baseline"
+      },
+      "basis": "upstream_code_review",
+      "notes": "Reproducible vendor baseline tracked by EARS; does not assert the firmware installed on the owned unit."
+    },
+    {
+      "id": "route_control",
+      "property": "audio.direct_output_routing",
+      "value": {
+        "configurable_channels": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "commands": [
+          "AUDIO_MGR_OP_CH3",
+          "AUDIO_MGR_OP_CH4",
+          "AUDIO_MGR_OP_CH5",
+          "AUDIO_MGR_OP_CH6"
+        ],
+        "configurable_since": "1.0.2",
+        "saved_configuration_may_persist": true,
+        "passive_inspection_supported": true
+      },
+      "unit": null,
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "ears"
+      ],
+      "applicability": {
+        "context": "flex_usb_firmware_v1_0_2_plus"
+      },
+      "basis": "upstream_code_review",
+      "notes": "Read active category/source tuples before calibration. GEAR does not assign physical microphone identity from USB channel number alone."
     }
   ],
   "interfaces": [
@@ -634,11 +692,13 @@
         "usb_example",
         "usb_six",
         "mapping",
-        "dfu"
+        "dfu",
+        "route_control"
       ],
       "protocol_refs": [
         "firmware_ref",
-        "flex_ref"
+        "flex_ref",
+        "ears_ref"
       ]
     },
     {
@@ -653,10 +713,12 @@
         "usb_stereo",
         "usb_six",
         "mapping",
-        "dfu"
+        "dfu",
+        "route_control"
       ],
       "protocol_refs": [
-        "firmware_ref"
+        "firmware_ref",
+        "ears_ref"
       ]
     },
     {
@@ -796,9 +858,10 @@
       "evidence": "VERIFIED",
       "source_refs": [
         "firmware",
-        "flex"
+        "flex",
+        "ears"
       ],
-      "notes": "Six-channel image requires USB."
+      "notes": "Six-channel image requires USB. CH3–CH6 active routes must be inspected before calibration because v1.0.2+ routing can differ from factory defaults."
     },
     {
       "id": "firmware_geometry",
@@ -865,6 +928,35 @@
         "firmware"
       ],
       "notes": "XIAO receives clocks in the documented master image."
+    },
+    {
+      "id": "route_verify",
+      "kind": "dependency",
+      "scope_refs": [
+        "usbc",
+        "internal",
+        "mapping",
+        "route_control"
+      ],
+      "when": {
+        "all": [
+          {
+            "field": "capture_channels",
+            "op": "eq",
+            "value": 6
+          }
+        ]
+      },
+      "assertion": {
+        "metric": "active_channel_routes_verified",
+        "op": "eq",
+        "value": true
+      },
+      "evidence": "VERIFIED",
+      "source_refs": [
+        "ears"
+      ],
+      "notes": "Before EARS calibration, read all CH3–CH6 route tuples. The default raw-lane mapping must not be assumed after configuration may have been saved."
     }
   ],
   "artifacts": [
@@ -916,6 +1008,16 @@
       "revision": null,
       "source_refs": [
         "control"
+      ]
+    },
+    {
+      "id": "ears_ref",
+      "kind": "protocol",
+      "title": "EARS Flex firmware and routing canon",
+      "url": "https://github.com/SYSTEMS-OPERATOR/EARS/tree/b3f008b42ad6952f822dd93b4d85cc528057c1e7/hardware/respeaker_flex",
+      "revision": "b3f008b42ad6952f822dd93b4d85cc528057c1e7",
+      "source_refs": [
+        "ears"
       ]
     }
   ]
