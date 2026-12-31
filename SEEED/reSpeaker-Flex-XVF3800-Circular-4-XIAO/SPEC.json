@@ -112,6 +112,15 @@
       "locator": "firmware_matrix.json and compatibility_notes.json; v1.0.5 baseline and six-channel direct-output routing policy",
       "revision": "b3f008b42ad6952f822dd93b4d85cc528057c1e7",
       "accessed_on": "2026-12-30"
+    },
+    {
+      "id": "flex_host",
+      "type": "upstream_code",
+      "title": "Flex XVF3800 Python host-control table",
+      "url": "https://github.com/respeaker/reSpeaker_Flex/blob/503bb34fb870b9bb6d62ea5b4520f1a5962952a0/python_control/xvf_host.py",
+      "locator": "AUDIO_MGR_OP_CH3 through AUDIO_MGR_OP_CH6; resource 35 commands 28 through 31, read/write uint8 category/source pairs",
+      "revision": "503bb34fb870b9bb6d62ea5b4520f1a5962952a0 / blob a38ba4efd2e71df08b231fa277b03c389c818f14",
+      "accessed_on": "2026-12-30"
     }
   ],
   "claims": [
@@ -566,8 +575,10 @@
       "evidence": "PENDING",
       "source_refs": [],
       "applicability": {
-        "context": "unresolved"
-      }
+        "context": "owned_unit"
+      },
+      "basis": "field_verification_pending",
+      "notes": "Installed image is not established by the EARS project baseline. Read VERSION and BUILD_MESSAGE from the physical unit before any firmware change."
     },
     {
       "id": "active_mode",
@@ -652,6 +663,7 @@
       "unit": null,
       "evidence": "VERIFIED",
       "source_refs": [
+        "flex_host",
         "ears"
       ],
       "applicability": {
@@ -698,7 +710,8 @@
       "protocol_refs": [
         "firmware_ref",
         "flex_ref",
-        "ears_ref"
+        "ears_ref",
+        "flex_host_ref"
       ]
     },
     {
@@ -718,7 +731,8 @@
       ],
       "protocol_refs": [
         "firmware_ref",
-        "ears_ref"
+        "ears_ref",
+        "flex_host_ref"
       ]
     },
     {
@@ -954,6 +968,7 @@
       },
       "evidence": "VERIFIED",
       "source_refs": [
+        "flex_host",
         "ears"
       ],
       "notes": "Before EARS calibration, read all CH3–CH6 route tuples. The default raw-lane mapping must not be assumed after configuration may have been saved."
@@ -1018,6 +1033,16 @@
       "revision": "b3f008b42ad6952f822dd93b4d85cc528057c1e7",
       "source_refs": [
         "ears"
+      ]
+    },
+    {
+      "id": "flex_host_ref",
+      "kind": "protocol",
+      "title": "Flex XVF3800 host-control table",
+      "url": "https://github.com/respeaker/reSpeaker_Flex/blob/503bb34fb870b9bb6d62ea5b4520f1a5962952a0/python_control/xvf_host.py",
+      "revision": "503bb34fb870b9bb6d62ea5b4520f1a5962952a0",
+      "source_refs": [
+        "flex_host"
       ]
     }
   ]
