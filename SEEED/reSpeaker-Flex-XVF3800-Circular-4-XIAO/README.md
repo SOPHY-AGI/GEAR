@@ -55,6 +55,7 @@ Preserve version, build identity and active routes first. EARS currently tracks 
 - [Flex setup and recovery](https://wiki.seeedstudio.com/respeaker_flex_introduction/) — Safe Mode, circular firmware rows, ALSA and host commands.
 - [Flex with XIAO](https://wiki.seeedstudio.com/respeaker_flex_xiao_introduction/) — Core board, circular array, FPC and I²S setup.
 - [Upstream Flex firmware guide](https://github.com/respeaker/reSpeaker_Flex/blob/503bb34fb870b9bb6d62ea5b4520f1a5962952a0/xmos_firmwares/README.md) — Image naming, I²S clocks, six-channel mapping and changelog (v1.0.5 guide).
+- [Flex XVF3800 host-control table](https://github.com/respeaker/reSpeaker_Flex/blob/503bb34fb870b9bb6d62ea5b4520f1a5962952a0/python_control/xvf_host.py) — Direct CH3–CH6 route register definitions used for passive verification.
 - [Flex recording and playback](https://wiki.seeedstudio.com/respeaker_flex_xiao_record_playback/) — XIAO I²S example and pin assignments.
 - [Flex direction and voice activity](https://wiki.seeedstudio.com/respeaker_flex_xiao_doa_vad/) — XMOS_ADDR and DOA/VAD test sketch.
 - [XIAO ESP32S3](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) — Wireless specifications for the controller.
